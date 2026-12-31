@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive, exam-ready notes for Class 12 Physics Chapter 12 — Atoms. Rutherford’s alpha-scattering experiment, Bohr’s model, hydrogen energy levels and spectra, de Broglie’s standing waves, formula sheet, quiz and all NCERT exercise solutions.">
+  <meta name="theme-color" content="#f4efe4">
+  <title>Atoms — Interactive Notes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Cg fill='none' stroke='%237fa3ff' stroke-width='3'%3E%3Cellipse cx='32' cy='32' rx='24' ry='10'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(120 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f5c451'/%3E%3Ccircle cx='53' cy='24' r='3.5' fill='%23ff8b6f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to notes</a>
+
+  <!-- Shared SVG markers (one visible-to-SVG defs block so they work in every chart) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="axisArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#14213d"/></marker>
+      <marker id="axisArrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#14213d"/></marker>
+    </defs>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner wrap">
+      <a href="#top" class="brand" aria-label="Atoms notes — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="14" ry="5.6"/><ellipse cx="18" cy="18" rx="14" ry="5.6" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="14" ry="5.6" transform="rotate(120 18 18)"/><circle cx="18" cy="18" r="3.8"/></svg>
+        </span>
+        <span class="brand-text"><strong>atoms</strong><small>chapter 12 · notes</small></span>
+      </a>
+      <nav class="topnav" aria-label="Chapter sections">
+        <a href="#story">Story</a>
+        <a href="#scattering">Scattering</a>
+        <a href="#orbits">Orbits</a>
+        <a href="#bohr">Bohr model</a>
+        <a href="#levels">Levels</a>
+        <a href="#spectra">Spectra</a>
+        <a href="#waves">de Broglie</a>
+        <a href="#fine-print">Fine print</a>
+        <a href="#exam-room">Exam room</a>
+      </nav>
+      <button class="print-btn" id="printBtn" type="button" aria-label="Print these notes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+        <span>Print</span>
+      </button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Class 12 Physics <span class="eyebrow-sep">/</span> Chapter 12 <span class="eyebrow-sep">/</span> Interactive notes</p>
+          <h1 class="hero-title">
+            <span class="title-line">Atoms</span>
+            <span class="title-line title-line--mid">mostly <em class="marker">empty</em>,</span>
+            <span class="title-line">entirely quantum</span>
+          </h1>
+          <p class="hero-lead">A thin gold foil, a few flashes on a zinc sulphide screen, and the plum pudding was dead. This is how Rutherford found the nucleus, why Bohr broke the rules of classical physics to explain hydrogen’s barcode of light, and what de Broglie saw waving around the orbit.</p>
+          <div class="hero-actions">
+            <a href="#story" class="btn btn--primary">Start the story <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></a>
+            <a href="#formula-sheet" class="btn btn--ghost">Formula sheet <span aria-hidden="true">↘</span></a>
+          </div>
+          <ul class="hero-meta" aria-label="What is inside">
+            <li><strong>4</strong> interactive labs</li>
+            <li><strong>4</strong> worked examples</li>
+            <li><strong>10</strong> quiz questions</li>
+            <li><strong>9</strong> exercise walkthroughs</li>
+          </ul>
+        </div>
+
+        <div class="model-card" id="modelCard" data-mode="thomson">
+          <div class="model-head">
+            <div>
+              <span class="micro-label">Atom’s identity check</span>
+              <p class="model-question">Pudding or nucleus?</p>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Choose an atomic model">
+              <button type="button" class="mode-btn is-active" data-mode="thomson" aria-pressed="true">Thomson</button>
+              <button type="button" class="mode-btn" data-mode="rutherford" aria-pressed="false">Rutherford</button>
+            </div>
+          </div>
+          <div class="model-stage">
+            <svg class="pudding-art" viewBox="0 0 520 300" aria-hidden="true">
+              <defs>
+                <radialGradient id="puddingFill" cx="38%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#ffb7a6"/><stop offset="0.55" stop-color="#ff816a"/><stop offset="1" stop-color="#d64c62"/>
+                </radialGradient>
+                <radialGradient id="puddingGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ff9b85" stop-opacity="0.32"/><stop offset="1" stop-color="#ff9b85" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="260" cy="140" r="138" fill="url(#puddingGlow)"/>
+              <circle cx="260" cy="140" r="100" fill="url(#puddingFill)" stroke="rgba(255,255,255,0.4)" stroke-width="1.6"/>
+              <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.78">
+                <path d="M190 100h16M198 92v16"/><path d="M284 86h16M292 78v16"/><path d="M326 128h16M334 120v16"/><path d="M222 160h16M230 152v16"/><path d="M314 176h16M322 168v16"/><path d="M186 128h16M194 120v16"/><path d="M262 192h16M270 184v16"/><path d="M208 78h16M216 70v16"/>
+              </g>
+              <g fill="#14213d" stroke="#ffd67a" stroke-width="2">
+                <circle class="pudding-dot" cx="226" cy="112" r="8"/><circle class="pudding-dot" cx="300" cy="112" r="8"/><circle class="pudding-dot" cx="270" cy="152" r="8"/><circle class="pudding-dot" cx="202" cy="168" r="8"/><circle class="pudding-dot" cx="336" cy="158" r="8"/><circle class="pudding-dot" cx="244" cy="200" r="8"/>
+              </g>
+              <g stroke="#ffd67a" stroke-width="2.2" stroke-linecap="round">
+                <path d="M222 112h8"/><path d="M296 112h8"/><path d="M266 152h8"/><path d="M198 168h8"/><path d="M332 158h8"/><path d="M240 200h8"/>
+              </g>
+            </svg>
+            <svg class="nucleus-art" viewBox="0 0 520 300" aria-hidden="true">
+              <defs>
+                <radialGradient id="nucleusGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#f5c451" stop-opacity="0.55"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="none" stroke="rgba(143,176,255,0.3)" stroke-width="1.5">
+                <ellipse cx="260" cy="140" rx="96" ry="34" transform="rotate(-20 260 140)"/>
+                <ellipse cx="260" cy="140" rx="132" ry="48" transform="rotate(20 260 140)"/>
+                <ellipse cx="260" cy="140" rx="164" ry="58" transform="rotate(-6 260 140)"/>
+              </g>
+              <g fill="#8fb0ff"><circle cx="350" cy="111" r="5"/><circle cx="164" cy="186" r="5"/><circle cx="394" cy="160" r="4.5"/></g>
+              <g fill="none" stroke-linecap="round">
+                <path d="M18 86 L502 86" stroke="rgba(245,196,81,0.42)" stroke-width="1.5" stroke-dasharray="2 7"/>
+                <path d="M18 112 L500 112" stroke="rgba(245,196,81,0.42)" stroke-width="1.5" stroke-dasharray="2 7"/>
+                <path d="M18 190 L500 190" stroke="rgba(245,196,81,0.42)" stroke-width="1.5" stroke-dasharray="2 7"/>
+                <path d="M18 138 L236 138" stroke="#f5c451" stroke-width="2.4"/>
+                <path d="M18 162 L226 162 Q 288 162 324 120 L 362 64" stroke="#f5c451" stroke-width="2.4"/>
+              </g>
+              <circle cx="260" cy="140" r="28" fill="url(#nucleusGlow)"/>
+              <circle cx="260" cy="140" r="7.5" fill="#f5c451"/>
+              <text x="24" y="72" class="art-label">α beam</text>
+              <text x="280" y="131" class="art-label art-label--gold">nucleus</text>
+            </svg>
+            <div class="stage-caption">
+              <span class="stage-tag" id="modelTag">Thomson · 1898</span>
+              <p id="modelCaption">Positive charge spread evenly through the atom, with electrons embedded like seeds in a watermelon. No nucleus — no way to bounce an α-particle straight back.</p>
+            </div>
+          </div>
+          <div class="model-foot">
+            <span>Same atom. Two pictures.</span>
+            <strong>The gold foil decided.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CHAPTER MAP ============================== -->
+    <nav class="chapter-map wrap" aria-label="Chapter roadmap">
+      <span class="map-label">The chapter in 9 stops</span>
+      <div class="map-track">
+        <a href="#story"><span>01</span>The story so far</a>
+        <a href="#scattering"><span>02</span>Alpha scattering</a>
+        <a href="#orbits"><span>03</span>Orbits &amp; collapse</a>
+        <a href="#bohr"><span>04</span>Bohr’s model</a>
+        <a href="#levels"><span>05</span>Energy levels</a>
+        <a href="#spectra"><span>06</span>Line spectra</a>
+        <a href="#waves"><span>07</span>de Broglie’s waves</a>
+        <a href="#fine-print"><span>08</span>Fine print</a>
+        <a href="#exam-room"><span>09</span>Exam room</a>
+      </div>
+    </nav>
+
+    <!-- ============================== 01 · STORY ============================== -->
+    <section class="section section--blue" id="story">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">01</span><span>The story so far</span><span class="section-ref">§ 12.1</span></div>
+          <h2>A pudding, a foil, and a <em>problem</em></h2>
+          <p class="section-lead">By the end of the nineteenth century, atoms were no longer a guess. J. J. Thomson had pulled electrons out of gases and shown they are identical in every element. But atoms are neutral overall — so where is the positive charge, and how are the electrons arranged around it?</p>
+        </header>
+
+        <div class="story-layout">
+          <ol class="timeline" aria-label="Milestones in atomic models">
+            <li class="timeline-item">
+              <span class="timeline-year">1885</span>
+              <div class="timeline-body">
+                <h4>Balmer finds a pattern in hydrogen’s lines</h4>
+                <p>Each element has its own characteristic spectrum, and hydrogen always shows its lines at fixed relative positions. Johann Jakob Balmer (1825–1898) obtains a simple empirical formula for the wavelengths of a group of hydrogen lines. Why the lines exist at all — nobody yet knows.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">1897</span>
+              <div class="timeline-body">
+                <h4>Thomson discovers the electron</h4>
+                <p>Electric discharge through gases reveals that atoms of every element contain negatively charged electrons — identical for all atoms. Since an atom is electrically neutral, it must contain positive charge too.</p>
+              </div>
+            </li>
+            <li class="timeline-item timeline-item--featured">
+              <span class="timeline-year">1898</span>
+              <div class="timeline-body">
+                <h4>Thomson’s plum pudding model</h4>
+                <p>The positive charge is spread uniformly throughout the atom’s volume, with electrons embedded in it like seeds in a watermelon. Picturesque — and, as it turns out, wrong.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">1906</span>
+              <div class="timeline-body">
+                <h4>Rutherford proposes a scattering experiment</h4>
+                <p>Ernest Rutherford (1871–1937), a former research student of Thomson, has been studying α-particles from radioactive elements. He suggests firing them at atoms to see how they scatter — a direct probe of atomic structure.</p>
+              </div>
+            </li>
+            <li class="timeline-item timeline-item--featured">
+              <span class="timeline-year">1911</span>
+              <div class="timeline-body">
+                <h4>Geiger &amp; Marsden: the surprising flashes</h4>
+                <p>Around 1911, Hans Geiger (1882–1945) and Ernest Marsden (1889–1970) — a 20-year-old student who had not yet earned his bachelor’s degree — fire α-particles from <sup>214</sup><sub>83</sub>Bi at a thin gold foil. Most pass straight through, but about 1 in 8000 bounces back beyond 90°. Something small, massive and positive must be hiding inside.</p>
+              </div>
+            </li>
+            <li class="timeline-item timeline-item--featured">
+              <span class="timeline-year">1911</span>
+              <div class="timeline-body">
+                <h4>Rutherford’s nuclear model</h4>
+                <p>The entire positive charge and most of the mass are concentrated in a tiny nucleus, with electrons revolving around it like planets around the Sun. Rutherford is credited with discovering the nucleus. Most of the atom is empty space.</p>
+              </div>
+            </li>
+            <li class="timeline-item timeline-item--featured">
+              <span class="timeline-year">1913</span>
+              <div class="timeline-body">
+                <h4>Bohr adds quantum ideas</h4>
+                <p>After several months in Rutherford’s laboratory, Niels Bohr (1885–1962) is convinced the nuclear model is right but that classical physics cannot explain atomic stability or line spectra. His three postulates — stationary orbits, quantised angular momentum, and quantum jumps — finally explain hydrogen.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">1922</span>
+              <div class="timeline-body">
+                <h4>Bohr receives the Nobel Prize</h4>
+                <p>Bohr’s explanation of the hydrogen spectrum is recognised as a brilliant achievement that greatly stimulated progress toward modern quantum theory. In 1922 he is awarded the Nobel Prize in Physics.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">1923</span>
+              <div class="timeline-body">
+                <h4>de Broglie explains the mysterious postulate</h4>
+                <p>Ten years after Bohr’s model, Louis de Broglie explains why angular momentum comes in multiples of <span class="math">h</span>/2π: the orbiting electron is a matter wave, and only resonant standing waves fit around the circle.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="story-side">
+            <div class="panel quick-facts">
+              <span class="micro-label">Quick facts</span>
+              <h3>The atom, before Bohr</h3>
+              <dl class="fact-list">
+                <div><dt>First model</dt><dd>Thomson’s plum pudding (1898)</dd></div>
+                <div><dt>Atom overall</dt><dd>Electrically neutral</dd></div>
+                <div><dt>Electrons</dt><dd>Identical in every element</dd></div>
+                <div><dt>Dense matter / gases</dt><dd>Continuous spectrum</dd></div>
+                <div><dt>Rarefied gas, heated or excited</dt><dd>Line spectrum — bright lines on dark</dd></div>
+                <div><dt>Each element</dt><dd>A characteristic spectral “fingerprint”</dd></div>
+                <div><dt>Simplest atom</dt><dd>Hydrogen — one proton, one electron</dd></div>
+                <div><dt>Surviving picture</dt><dd>Rutherford’s nuclear atom, reshaped by Bohr</dd></div>
+              </dl>
+            </div>
+            <div class="panel tiny-facts">
+              <span class="micro-label">Why spectra?</span>
+              <p>Solids, liquids and dense gases radiate a continuous spread of wavelengths because their atoms and molecules jostle and interact. In a rarefied gas the atoms are far apart, so the radiation comes from individual atoms — and comes out in sharp, discrete lines.</p>
+            </div>
+          </aside>
+        </div>
+
+        <article class="panel worked-panel" id="example-121" style="margin-top:22px">
+          <div class="worked-head">
+            <span class="pill">Example 12.1</span>
+            <h3>How empty is an atom? Scale up the solar system</h3>
+          </div>
+          <div class="worked-grid">
+            <div class="worked-q">
+              <span class="micro-label">Question</span>
+              <p>In Rutherford’s nuclear model, the nucleus (radius about 10<sup>−15</sup> m) is analogous to the Sun (radius 7 × 10<sup>8</sup> m), and the electron orbits at a radius of about 10<sup>−10</sup> m, like Earth at 1.5 × 10<sup>11</sup> m. If the solar system had the same proportions as the atom, would Earth be closer to or farther from the Sun than it actually is?</p>
+            </div>
+            <div class="worked-steps">
+              <span class="micro-label">Solution</span>
+              <p>Compare the orbit-to-nucleus size ratio in the atom:</p>
+              <div class="ex-math">
+                <span class="math">orbit radius / nuclear radius = 10<sup>−10</sup> m / 10<sup>−15</sup> m = 10<sup>5</sup></span>
+                <span class="math">Scaled Earth orbit = 10<sup>5</sup> × solar radius = 10<sup>5</sup> × (7 × 10<sup>8</sup> m) = 7 × 10<sup>13</sup> m</span>
+                <span class="math">Actual Earth orbit = 1.5 × 10<sup>11</sup> m</span>
+              </div>
+              <p>7 × 10<sup>13</sup> m is more than 100 times the real Earth–Sun distance (about 470 times).</p>
+              <p class="ex-answer"><strong>Answer:</strong> Earth would be much farther from the Sun. An atom contains a far greater fraction of empty space than our solar system does.</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="callout-row">
+          <article class="callout callout--story">
+            <span class="callout-tag">The clash</span>
+            <p>Thomson’s atom had no small, dense concentration of charge or mass. An α-particle ploughing through a plum pudding should be nudged a little at most. A rare flash at 150° had no explanation — until the nucleus arrived.</p>
+          </article>
+          <article class="callout callout--key">
+            <span class="callout-tag">The clue in the light</span>
+            <p>Rutherford’s nuclear model explained the scattering but <em>not</em> the discrete lines. Any complete atomic model has to explain both: the flashes from the foil and the barcode from the gas discharge tube.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 02 · ALPHA SCATTERING ============================== -->
+    <section class="section section--coral" id="scattering">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">02</span><span>Alpha-particle scattering</span><span class="section-ref">§ 12.2 – 12.2.1</span></div>
+          <h2>Shoot α-particles. <em>Find the nucleus.</em></h2>
+          <p class="section-lead">Rutherford’s idea was wonderfully direct: use the α-particles emitted by a radioactive source as tiny bullets, fire them at a thin metal foil, and count where they come out. The pattern of hits would reveal what the atom looks like inside.</p>
+        </header>
+
+        <div class="setup-grid">
+          <figure class="panel setup-diagram">
+            <svg class="setup-svg" viewBox="0 0 600 360" role="img" aria-labelledby="setupTitle setupDesc">
+              <title id="setupTitle">Schematic arrangement of the Geiger–Marsden experiment</title>
+              <desc id="setupDesc">A radioactive bismuth-214 alpha source inside lead bricks sends a narrow beam through a thin gold foil inside a vacuum chamber. Scattered alpha-particles strike a zinc sulphide screen attached to a microscope, which can rotate around the foil to count flashes at different angles.</desc>
+              <rect x="22" y="16" width="556" height="324" rx="26" fill="#fffdf8" stroke="#d9d2c2" stroke-width="1.6"/>
+              <rect x="22" y="16" width="556" height="324" rx="26" fill="none" stroke="rgba(47,85,212,0.12)" stroke-width="6"/>
+              <text x="46" y="44" fill="#697387" font-family="var(--font-mono)" font-size="10" font-weight="600" letter-spacing="1.2">VACUUM CHAMBER</text>
+
+              <!-- detector arc -->
+              <path d="M 352.7 39.5 A 130 130 0 0 1 352.7 280.5" fill="none" stroke="rgba(20,33,61,0.26)" stroke-width="1.6" stroke-dasharray="4 6"/>
+
+              <!-- scattered paths from foil -->
+              <g fill="none" stroke="#c33d25" stroke-width="1.6" stroke-dasharray="3 5" opacity="0.72">
+                <path d="M 312 158 L 425.4 92.2"/>
+                <path d="M 312 162 L 418 227"/>
+                <path d="M 312 164 L 366 275"/>
+              </g>
+              <path d="M 308 160 L 462 160" fill="none" stroke="#c33d25" stroke-width="1.4" stroke-dasharray="3 6" opacity="0.45"/>
+              <polygon points="462,160 452,155.5 452,164.5" fill="#c33d25" opacity="0.65"/>
+
+              <!-- source + collimator -->
+              <circle cx="78" cy="160" r="19" fill="#fff" stroke="#e95237" stroke-width="2"/>
+              <circle cx="78" cy="160" r="12" fill="#ffe8e1"/>
+              <circle cx="78" cy="160" r="4" fill="#e95237"/>
+              <rect x="104" y="136" width="56" height="16" rx="3" fill="#3e4c66"/>
+              <rect x="104" y="168" width="56" height="16" rx="3" fill="#3e4c66"/>
+              <line x1="160" y1="160" x2="298" y2="160" stroke="#e95237" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+              <polygon points="300,160 289,155 289,165" fill="#e95237"/>
+
+              <!-- gold foil -->
+              <rect x="298" y="112" width="10" height="96" rx="5" fill="rgba(245,196,81,0.28)"/>
+              <line x1="303" y1="108" x2="303" y2="212" stroke="#d99a1f" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- rotatable detector -->
+              <g transform="rotate(36 304 160)">
+                <rect x="430" y="136" width="9" height="48" rx="3" fill="#168a75"/>
+                <rect x="439" y="151" width="58" height="18" rx="7" fill="#3e4c66"/>
+                <circle cx="505" cy="160" r="9" fill="#3e4c66"/>
+                <circle cx="505" cy="160" r="4" fill="#8fb0ff"/>
+                <rect x="459" y="169" width="6" height="20" rx="3" fill="#3e4c66"/>
+              </g>
+
+              <!-- labels -->
+              <g font-family="Manrope, sans-serif" font-size="11.5" font-weight="700" fill="#14213d">
+                <text x="50" y="112">α source</text>
+                <text x="50" y="214">lead</text><text x="50" y="228">collimator</text>
+                <text x="196" y="148" fill="#c33d25" font-size="11">α beam</text>
+                <text x="303" y="242" text-anchor="middle">gold foil</text>
+                <text x="303" y="257" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3e4c66">2.1 × 10⁻⁷ m thick</text>
+                <text x="442" y="304" text-anchor="middle">rotatable detector</text>
+                <text x="442" y="319" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3e4c66">ZnS screen + microscope</text>
+                <text x="60" y="128" font-size="10.5" font-weight="600" fill="#3e4c66">²¹⁴₈₃Bi · 5.5 MeV</text>
+                <text x="372" y="58" font-size="10.5" font-weight="600" fill="#3e4c66">scattered α</text>
+                <text x="470" y="112" font-size="10" font-weight="600" fill="#697387">detector arc</text>
+              </g>
+            </svg>
+            <figcaption class="diagram-hint">Schematic of the Geiger–Marsden experiment (Figs. 12.1–12.2). The whole apparatus sits inside a vacuum chamber; the detector rotates around the foil so flashes can be counted at any angle. Not to scale.</figcaption>
+          </figure>
+
+          <div class="scatter-side">
+            <div class="panel">
+              <span class="micro-label">Geiger–Marsden, 1911</span>
+              <h3>What they actually saw</h3>
+              <ul class="stat-list">
+                <li><strong>Most α</strong><span>pass straight through the foil with no collision — no deflection at all.</span></li>
+                <li><strong>≈ 0.14%</strong><span>of the incident α-particles are scattered by more than 1°.</span></li>
+                <li><strong>≈ 1 in 8000</strong><span>is deflected by more than 90° — some bounce almost straight back.</span></li>
+              </ul>
+            </div>
+            <article class="callout callout--key">
+              <span class="callout-tag">What it means</span>
+              <p>A backward bounce needs a large repulsive force. That is only possible if almost all the positive charge and mass sit in a <strong>tiny volume</strong> at the centre. An atom is about 10<sup>−10</sup> m across, but its nucleus is only about 10<sup>−15</sup>–10<sup>−14</sup> m — 10,000 to 100,000 times smaller. <strong>Most of the atom is empty space.</strong></p>
+            </article>
+          </div>
+        </div>
+
+        <div class="target-strip" aria-label="Key details of the experiment">
+          <div class="mini-note"><strong>Projectile</strong><span>α-particle = helium nucleus: charge +2e, mass ≈ mass of a helium atom, kinetic energy 5.5 MeV.</span></div>
+          <div class="mini-note"><strong>Target</strong><span>Gold foil, Z = 79, thickness 2.1 × 10<sup>−7</sup> m — thin enough that an α scatters at most once.</span></div>
+          <div class="mini-note"><strong>Detector</strong><span>Zinc sulphide screen: each α hit makes a brief scintillation — a tiny flash seen through a microscope.</span></div>
+          <div class="mini-note"><strong>Why gold stays put</strong><span>A gold nucleus is about 50 times heavier than an α-particle, so treat the nucleus as stationary.</span></div>
+        </div>
+
+        <div class="panel force-panel">
+          <div class="force-copy">
+            <span class="micro-label">The force that does the work</span>
+            <h3>One nucleus, one α-particle, Coulomb’s law</h3>
+            <p>Because the foil is so thin, an α-particle never scatters twice. The whole deflection can be analysed as a single encounter between an α-particle (charge 2e) and one nucleus (charge Ze), using Newton’s second law and Coulomb repulsion. The atomic electrons are far too light to matter.</p>
+            <div class="chips">
+              <span>α charge = +2e</span><span>gold Z = 79 → +79e</span><span>r = α-to-nucleus distance</span><span>force is repulsive, along the joining line</span>
+            </div>
+          </div>
+          <article class="formula-card formula-card--accent force-eq">
+            <span class="formula-tag">Equation 12.1 · Coulomb repulsion</span>
+            <div class="formula-big math">F = <span class="frac"><span class="frac-num">1</span><span class="frac-den">4πε<sub>0</sub></span></span> <span class="frac"><span class="frac-num">(2e)(Ze)</span><span class="frac-den">r<sup>2</sup></span></span></div>
+            <p>The magnitude changes continuously as the α approaches and recedes; its direction always points from the nucleus toward the α-particle.</p>
+          </article>
+        </div>
+
+        <!-- ================= LAB 01 · RUTHERFORD SCATTERING ================= -->
+        <div class="panel lab" id="alphaLab">
+          <div class="lab-head">
+            <div>
+              <span class="micro-label"><span class="live-dot"></span> interactive lab · 01</span>
+              <h3>Inside the gold foil</h3>
+              <p>Fire one α-particle at a nucleus and change its impact parameter. Coulomb repulsion is the only force — the trajectory and the scattering angle follow from it.</p>
+            </div>
+            <div class="preset-row" role="group" aria-label="Scattering presets">
+              <span class="preset-label">Try a shot</span>
+              <button type="button" class="preset-btn" data-alpha-preset="headon">Head-on</button>
+              <button type="button" class="preset-btn" data-alpha-preset="right">90°</button>
+              <button type="button" class="preset-btn is-active" data-alpha-preset="glance">Glancing</button>
+            </div>
+          </div>
+          <div class="lab-main">
+            <div class="lab-stage">
+              <div class="stage-corner">
+                <span class="stage-pill" id="alphaPill">gold · 7.7 MeV</span>
+                <span class="stage-pill stage-pill--dim">live trajectory</span>
+              </div>
+              <svg class="lab-svg" id="alphaSvg" viewBox="0 0 660 380" role="img" aria-labelledby="alphaTitle alphaDesc">
+                <title id="alphaTitle">Alpha-particle trajectory past a nucleus</title>
+                <desc id="alphaDesc">Faint background trajectories show how the deflection depends on the impact parameter. The highlighted trajectory carries a glowing alpha-particle at its point of closest approach; the particle is repelled upward when it passes above the nucleus.</desc>
+                <defs>
+                  <radialGradient id="alphaNucleusGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#ff8b6f" stop-opacity="0.55"/><stop offset="1" stop-color="#ff8b6f" stop-opacity="0"/>
+                  </radialGradient>
+                  <marker id="alphaArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9z" fill="#f5c451"/></marker>
+                </defs>
+                <g id="alphaGhosts"></g>
+                <line id="alphaIncoming" x1="26" y1="190" x2="150" y2="190" stroke="rgba(245,196,81,0.4)" stroke-width="1.4" stroke-dasharray="2 7"/>
+                <line id="alphaImpactLine" x1="470" y1="190" x2="470" y2="190" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-dasharray="4 5"/>
+                <text id="alphaBLabel" x="476" y="190" fill="rgba(255,255,255,0.72)" font-family="var(--font-mono)" font-size="11" font-weight="600">b</text>
+                <g id="alphaNucleus">
+                  <circle cx="470" cy="190" r="30" fill="url(#alphaNucleusGlow)"/>
+                  <circle cx="470" cy="190" r="7.5" fill="#ff8b6f" stroke="#fff" stroke-width="1.5"/>
+                </g>
+                <text x="470" y="222" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="var(--font-mono)" font-size="10" font-weight="600">nucleus +Ze</text>
+                <text x="26" y="360" fill="rgba(255,255,255,0.48)" font-family="var(--font-mono)" font-size="10" letter-spacing="1">α PARTICLE · CHARGE +2e</text>
+                <line id="alphaBeamAxis" x1="26" y1="190" x2="440" y2="190" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+                <path id="alphaTrail" d="" fill="none" stroke="#f5c451" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <g id="alphaDot">
+                  <circle r="13" fill="rgba(245,196,81,0.2)"/>
+                  <circle r="4.6" fill="#fff" stroke="#f5c451" stroke-width="2.4"/>
+                </g>
+              </svg>
+              <div class="stage-legend">
+                <span><i class="legend-dot legend-dot--alpha"></i>α-particle (+2e)</span>
+                <span><i class="legend-dot legend-dot--nucleus"></i>nucleus (+Ze)</span>
+                <span class="stage-note" id="alphaStageNote">closest approach 46 fm</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control">
+                <div class="control-row"><label for="alphaB">Impact parameter b</label><output id="alphaBOut" for="alphaB">45 fm</output></div>
+                <input type="range" id="alphaB" class="range range--coral" min="0" max="120" step="1" value="45">
+                <p class="control-hint">b = 0 fm is a head-on shot. Larger b means the α passes farther from the nucleus.</p>
+              </div>
+              <div class="control">
+                <div class="control-row"><label for="alphaEnergy">α kinetic energy K</label><output id="alphaEnergyOut" for="alphaEnergy">7.7 MeV</output></div>
+                <input type="range" id="alphaEnergy" class="range range--yellow" min="5" max="8" step="0.1" value="7.7">
+                <p class="control-hint">Faster α-particles spend less time near the nucleus, so they bend less.</p>
+              </div>
+              <div class="control">
+                <label for="alphaTarget">Target nucleus</label>
+                <select id="alphaTarget" class="select">
+                  <option value="79" selected>Gold (Z = 79)</option>
+                  <option value="47">Silver (Z = 47)</option>
+                  <option value="29">Copper (Z = 29)</option>
+                  <option value="13">Aluminium (Z = 13)</option>
+                </select>
+                <p class="control-hint">A smaller Z means less charge and a smaller head-on distance d.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lab-bottom">
+            <div class="lab-graph-card">
+              <div class="lab-graph-head">
+                <span class="micro-label micro-label--light">Scattering angle vs impact parameter</span>
+                <span class="micro-label micro-label--dim">θ against b</span>
+              </div>
+              <svg id="alphaGraph" viewBox="0 0 440 250" role="img" aria-label="Graph of scattering angle against impact parameter. The angle is 180 degrees at b = 0 and falls off as b increases. A marker shows the selected shot."></svg>
+            </div>
+            <div class="lab-readouts">
+              <div class="readout-grid">
+                <div class="readout readout--accent"><span>Scattering angle θ</span><strong id="alphaTheta">40°</strong><small>degrees</small></div>
+                <div class="readout"><span>Closest approach r<sub>min</sub></span><strong id="alphaRmin">45</strong><small>fm</small></div>
+                <div class="readout"><span>Head-on distance d</span><strong id="alphaD">30</strong><small>fm</small></div>
+                <div class="readout"><span>Impact parameter b</span><strong id="alphaBRead">45</strong><small>fm</small></div>
+              </div>
+              <div class="lab-status is-on" id="alphaStatus" aria-live="polite"></div>
+              <div class="lab-try">
+                <span class="micro-label">Try this</span>
+                <p>Set b = 0 fm: the α never touches the nucleus — it stops at the distance d and bounces straight back. Then try doubling the energy and watch d shrink by half.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-grid">
+          <div class="panel impact-card">
+            <span class="micro-label">§ 12.2.1 · Impact parameter</span>
+            <h3>Where you aim decides how hard you bounce</h3>
+            <p>The <strong>impact parameter b</strong> is the perpendicular distance from the nucleus to the line along which the α-particle would have travelled if there were no force. A beam contains α-particles with a whole range of b values, so they scatter through a range of angles.</p>
+            <svg class="impact-art" viewBox="0 0 460 190" role="img" aria-label="An alpha-particle passing above a nucleus at impact parameter b is deflected upward through angle theta.">
+              <defs>
+                <marker id="iaArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#c33d25"/></marker>
+                <radialGradient id="iaNucGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f5c451" stop-opacity="0.6"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/></radialGradient>
+              </defs>
+              <line x1="18" y1="95" x2="440" y2="95" stroke="rgba(20,33,61,0.28)" stroke-width="1.3" stroke-dasharray="5 5"/>
+              <line x1="18" y1="45" x2="440" y2="45" stroke="rgba(20,33,61,0.16)" stroke-width="1.3" stroke-dasharray="5 5"/>
+              <path d="M 18 45 L 252 45 Q 312 44 350 22 L 378 10" fill="none" stroke="#e95237" stroke-width="2.6" stroke-linecap="round" marker-end="url(#iaArrow)"/>
+              <line x1="190" y1="45" x2="190" y2="95" stroke="#2f55d4" stroke-width="1.8"/>
+              <path d="M 190 45 l -5 8 h 10 z" fill="#2f55d4"/><path d="M 190 95 l -5 -8 h 10 z" fill="#2f55d4"/>
+              <text x="198" y="75" class="ia-math">b</text>
+              <circle cx="350" cy="95" r="20" fill="url(#iaNucGlow)"/>
+              <circle cx="350" cy="95" r="6" fill="#d99a1f"/>
+              <text x="362" y="112">nucleus</text>
+              <text x="32" y="34" fill="#c33d25" font-weight="700">small b → large deflection</text>
+              <text x="32" y="128">large b → nearly straight through</text>
+              <text x="24" y="166">α-particle</text>
+              <path d="M 322 26 A 44 44 0 0 0 350 45" fill="none" stroke="#14213d" stroke-width="1.3"/>
+              <text x="302" y="22" class="ia-math">θ</text>
+            </svg>
+            <div class="two-note-row">
+              <div class="mini-note"><strong>Small b</strong>Close to the nucleus → strong repulsion → large scattering angle. Head-on (b = 0): rebounds straight back, θ ≈ 180°.</div>
+              <div class="mini-note"><strong>Large b</strong>Far from the nucleus → weak repulsion → almost no deflection. It leaves with θ ≈ 0°.</div>
+            </div>
+          </div>
+
+          <div class="callout-stack">
+            <article class="callout callout--key">
+              <span class="callout-tag">Distance of closest approach · head-on</span>
+              <p>For b = 0, the α-particle stops momentarily and reverses. At that turning point all its kinetic energy has become electrostatic potential energy:</p>
+              <div class="ex-math" style="margin:10px 0 0">
+                <span class="math">K = <span class="frac"><span class="frac-num">1</span><span class="frac-den">4πε<sub>0</sub></span></span> <span class="frac"><span class="frac-num">(2e)(Ze)</span><span class="frac-den">d</span></span> = <span class="frac"><span class="frac-num">2Ze<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>d</span></span></span>
+                <span class="math">d = <span class="frac"><span class="frac-num">2Ze<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>K</span></span></span>
+              </div>
+            </article>
+            <article class="callout callout--trap">
+              <span class="callout-tag">Trap · d is not the nuclear radius</span>
+              <p>For 7.7 MeV α on gold, d comes out 30 fm, but the actual gold nuclear radius is only about 6 fm. The α turns back long before touching the nucleus. So d is only an <strong>upper limit</strong> on the size of the nucleus — a powerful way to bound it, not a direct measurement of its radius.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="worked-stack">
+          <article class="panel worked-panel" id="example-122">
+            <div class="worked-head">
+              <span class="pill pill--coral">Example 12.2</span>
+              <h3>Distance of closest approach for a 7.7 MeV α-particle</h3>
+            </div>
+            <div class="worked-grid">
+              <div class="worked-q">
+                <span class="micro-label">Question</span>
+                <p>In a Geiger–Marsden experiment, what is the distance of closest approach to the nucleus of a 7.7 MeV α-particle before it comes momentarily to rest and reverses its direction? (Gold: Z = 79; 1/4πε<sub>0</sub> = 9.0 × 10<sup>9</sup> N m<sup>2</sup> C<sup>−2</sup>; e = 1.6 × 10<sup>−19</sup> C.)</p>
+              </div>
+              <div class="worked-steps">
+                <span class="micro-label">Solution</span>
+                <p><strong>Key idea:</strong> total mechanical energy is conserved. Initially the α-particle has only kinetic energy <span class="math">K</span>; at the stopping point it has only electrostatic potential energy <span class="math">U</span>.</p>
+                <div class="ex-math">
+                  <span class="math">E<sub>i</sub> = K, &nbsp; E<sub>f</sub> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">4πε<sub>0</sub></span></span> <span class="frac"><span class="frac-num">(2e)(Ze)</span><span class="frac-den">d</span></span> = <span class="frac"><span class="frac-num">2Ze<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>d</span></span></span>
+                  <span class="math">d = <span class="frac"><span class="frac-num">2Ze<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>K</span></span></span>
+                  <span class="math">K = 7.7 MeV = 7.7 × 1.6 × 10<sup>−13</sup> J ≈ 1.2 × 10<sup>−12</sup> J</span>
+                  <span class="math">d = <span class="frac"><span class="frac-num">2 × (9.0 × 10<sup>9</sup>) × (1.6 × 10<sup>−19</sup>)<sup>2</sup> × Z</span><span class="frac-den">1.2 × 10<sup>−12</sup></span></span> ≈ 3.84 × 10<sup>−16</sup> Z m</span>
+                  <span class="math">d(Au) = 3.84 × 10<sup>−16</sup> × 79 ≈ 3.0 × 10<sup>−14</sup> m = 30 fm</span>
+                </div>
+                <p class="ex-answer"><strong>Answer:</strong> d ≈ 3.0 × 10<sup>−14</sup> m = 30 fm. (1 fm = 10<sup>−15</sup> m.)</p>
+                <p style="margin-top:10px;font-size:.84rem;line-height:1.6">The actual radius of a gold nucleus is about 6 fm — far smaller than 30 fm. The α-particle reverses without ever touching the nucleus, so this distance is an upper limit on the nuclear radius, not a measurement of it.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 03 · ORBITS & COLLAPSE ============================== -->
+    <section class="section section--yellow" id="orbits">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">03</span><span>Electron orbits</span><span class="section-ref">§ 12.2.2 &amp; § 12.4 intro</span></div>
+          <h2>A planet-like electron <em>should not survive</em></h2>
+          <p class="section-lead">In Rutherford’s atom, electrons revolve around the nucleus like planets around the Sun. Coulomb attraction supplies the centripetal force, and the total energy comes out negative — the electron is bound. So far so good. Then classical electromagnetism delivers a verdict no one wants.</p>
+        </header>
+
+        <div class="orbit-grid">
+          <div class="panel orbit-copy">
+            <span class="micro-label">§ 12.2.2 · Dynamically stable orbit</span>
+            <h3>Balance the forces, get the radius</h3>
+            <p>For a circular orbit of radius <span class="math">r</span> and speed <span class="math">v</span>, the electrostatic attraction between the nucleus and the electron provides exactly the centripetal force needed to keep the electron curving around:</p>
+            <div class="eq-stack">
+              <div class="eq-row"><span>Force balance<br>Eq. 12.2</span><div class="math">F<sub>e</sub> = F<sub>c</sub> &nbsp;⇒&nbsp; <span class="frac"><span class="frac-num">1</span><span class="frac-den">4πε<sub>0</sub></span></span> <span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">r<sup>2</sup></span></span> = <span class="frac"><span class="frac-num">mv<sup>2</sup></span><span class="frac-den">r</span></span></div></div>
+              <div class="eq-row"><span>Radius–speed<br>Eq. 12.3</span><div class="math">r = <span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>mv<sup>2</sup></span></span></div></div>
+              <div class="eq-row"><span>Energies</span><div class="math">K = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>mv<sup>2</sup> = <span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">8πε<sub>0</sub>r</span></span>, &nbsp; U = −<span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>r</span></span></div></div>
+              <div class="eq-row"><span>Total energy<br>Eq. 12.4</span><div class="math">E = K + U = −<span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">8πε<sub>0</sub>r</span></span></div></div>
+            </div>
+          </div>
+
+          <div class="panel budget-panel">
+            <span class="micro-label">The energy budget</span>
+            <h3>Why a bound electron has negative energy</h3>
+            <p>The potential energy is negative because the attractive force points toward the nucleus (in the −r direction). The kinetic energy is positive and exactly half the size of <span class="math">|U|</span>.</p>
+            <div class="budget" role="img" aria-label="Energy bars for the hydrogen ground state: kinetic energy plus 13.6 electron volts to the right, potential energy minus 27.2 electron volts to the left, total energy minus 13.6 electron volts to the left.">
+              <div class="budget-row">
+                <span>Kinetic <small>K = −E</small></span>
+                <div class="budget-bar"><i class="budget-fill budget-fill--pos" style="--w:100%"></i></div>
+                <strong>+13.6 eV</strong>
+              </div>
+              <div class="budget-row">
+                <span>Potential <small>U = 2E</small></span>
+                <div class="budget-bar"><i class="budget-fill budget-fill--neg" style="--w:100%"></i></div>
+                <strong>−27.2 eV</strong>
+              </div>
+              <div class="budget-row">
+                <span>Total <small>E = K + U</small></span>
+                <div class="budget-bar"><i class="budget-fill budget-fill--neg" style="--w:50%"></i></div>
+                <strong>−13.6 eV</strong>
+              </div>
+            </div>
+            <div class="budget-legend"><span><i style="background:var(--mint)"></i>positive (K)</span><span><i style="background:var(--coral)"></i>negative (U, E)</span><span>all bars on one scale</span></div>
+            <p class="budget-key"><strong>Negative total energy means bound.</strong> If E were positive, the electron would not follow a closed orbit around the nucleus.</p>
+          </div>
+        </div>
+
+        <div class="worked-stack">
+          <article class="panel worked-panel" id="example-123">
+            <div class="worked-head">
+              <span class="pill pill--yellow">Example 12.3</span>
+              <h3>Orbital radius and speed from the 13.6 eV binding energy</h3>
+            </div>
+            <div class="worked-grid">
+              <div class="worked-q">
+                <span class="micro-label">Question</span>
+                <p>It is found experimentally that 13.6 eV of energy is required to separate a hydrogen atom into a proton and an electron. Compute the orbital radius and the velocity of the electron in a hydrogen atom.</p>
+              </div>
+              <div class="worked-steps">
+                <span class="micro-label">Solution</span>
+                <p>Total energy of the electron is <span class="math">E = −13.6 eV = −13.6 × 1.6 × 10<sup>−19</sup> J ≈ −2.2 × 10<sup>−18</sup> J</span>. From Eq. (12.4):</p>
+                <div class="ex-math">
+                  <span class="math">E = −<span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">8πε<sub>0</sub>r</span></span> = −2.2 × 10<sup>−18</sup> J</span>
+                  <span class="math">r = −<span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">8πε<sub>0</sub>E</span></span> = −<span class="frac"><span class="frac-num">(9 × 10<sup>9</sup>)(1.6 × 10<sup>−19</sup>)<sup>2</sup></span><span class="frac-den">(2)(−2.2 × 10<sup>−18</sup>)</span></span> ≈ 5.3 × 10<sup>−11</sup> m</span>
+                  <span class="math">v = <span class="frac"><span class="frac-num">e</span><span class="frac-den">√(4πε<sub>0</sub>mr)</span></span> ≈ 2.2 × 10<sup>6</sup> m s<sup>−1</sup></span>
+                </div>
+                <p class="ex-answer"><strong>Answer:</strong> r ≈ 5.3 × 10<sup>−11</sup> m, v ≈ 2.2 × 10<sup>6</sup> m s<sup>−1</sup>. (Use m = 9.1 × 10<sup>−31</sup> kg.)</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="collapse-grid">
+          <div class="panel collapse-card">
+            <span class="micro-label">The classical catastrophe</span>
+            <h3>An accelerating charge must radiate</h3>
+            <p>An electron moving in a circle is constantly accelerating — its acceleration points toward the centre. Classical electromagnetic theory says an accelerating charge radiates electromagnetic waves. So the orbiting electron should continuously lose energy, spiral inward, and fall into the nucleus in a fraction of a second.</p>
+            <p>Worse: the frequency of the emitted light would equal the electron’s revolution frequency, which changes continuously as the orbit shrinks. The atom should emit a <strong>continuous spectrum</strong> — never the sharp lines hydrogen is famous for.</p>
+            <svg class="spiral-art" viewBox="0 0 300 190" role="img" aria-label="An electron spirals inward toward a nucleus while radiating electromagnetic waves, as predicted by classical theory.">
+              <defs>
+                <marker id="spiralArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#6c47d9"/></marker>
+                <radialGradient id="spiralGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f5c451" stop-opacity="0.7"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/></radialGradient>
+              </defs>
+              <path d="M232 95 C232 129 205 155 166 155 C122 155 90 131 90 96 C90 65 116 42 148 42 C180 42 200 61 200 85 C200 108 182 123 158 123 C139 123 126 111 126 95 C126 82 135 73 147 73 C156 73 163 79 163 88 C163 94 159 99 153 99" fill="none" stroke="#e95237" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="232" cy="95" r="5.5" fill="#e95237"/>
+              <circle cx="166" cy="155" r="4.5" fill="#ff8b6f"/>
+              <circle cx="148" cy="42" r="4" fill="#ffb39f"/>
+              <circle cx="126" cy="95" r="3.6" fill="#ffb39f"/>
+              <g fill="none" stroke="#6c47d9" stroke-width="1.8" stroke-linecap="round" marker-end="url(#spiralArrow)" opacity="0.85">
+                <path d="M210 48 q 7 -8 14 0 t 14 0 t 14 0"/>
+                <path d="M226 68 q 7 -8 14 0 t 14 0"/>
+                <path d="M118 26 q 7 -8 14 0 t 14 0"/>
+              </g>
+              <circle cx="150" cy="95" r="17" fill="url(#spiralGlow)"/>
+              <circle cx="150" cy="95" r="5" fill="#d99a1f"/>
+              <text x="150" y="182" text-anchor="middle">radiates → loses energy → spirals in</text>
+            </svg>
+          </div>
+
+          <article class="panel worked-panel" id="example-124">
+            <div class="worked-head">
+              <span class="pill pill--yellow">Example 12.4</span>
+              <h3>Classical frequency of the light emitted by hydrogen</h3>
+            </div>
+            <div class="worked-grid">
+              <div class="worked-q">
+                <span class="micro-label">Question</span>
+                <p>According to classical electromagnetic theory, calculate the initial frequency of the light emitted by the electron revolving around a proton in a hydrogen atom. (Use <span class="math">v = 2.2 × 10<sup>6</sup> m s<sup>−1</sup></span> and <span class="math">r = 5.3 × 10<sup>−11</sup> m</span> from Example 12.3.)</p>
+              </div>
+              <div class="worked-steps">
+                <span class="micro-label">Solution</span>
+                <p>Classical theory says the frequency of the emitted wave equals the frequency of revolution of the electron:</p>
+                <div class="ex-math">
+                  <span class="math">ν = <span class="frac"><span class="frac-num">v</span><span class="frac-den">2πr</span></span> = <span class="frac"><span class="frac-num">2.2 × 10<sup>6</sup> m s<sup>−1</sup></span><span class="frac-den">2π × (5.3 × 10<sup>−11</sup> m)</span></span></span>
+                  <span class="math">ν ≈ 6.6 × 10<sup>15</sup> Hz</span>
+                </div>
+                <p class="ex-answer"><strong>Answer:</strong> the initial frequency of the emitted light is about 6.6 × 10<sup>15</sup> Hz.</p>
+                <p style="margin-top:10px;font-size:.84rem;line-height:1.6">In reality hydrogen does not radiate continuously at 6.6 × 10<sup>15</sup> Hz. It sits quietly in its ground state until excited, then emits specific line frequencies. Classical electrodynamics simply cannot describe the atom.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ============================== 04 · BOHR MODEL ============================== -->
+    <section class="section section--violet" id="bohr">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">04</span><span>Bohr’s model of the hydrogen atom</span><span class="section-ref">§ 12.4</span></div>
+          <h2>Bohr stops the fall with <em>three postulates</em></h2>
+          <p class="section-lead">Rutherford’s atom had a nucleus, but classical physics said it could not last. In 1913 Bohr kept the nuclear model and made a radical bargain: inside the atom, classical electromagnetism simply does not get a vote. Three postulates replace it.</p>
+        </header>
+
+        <div class="postulate-grid">
+          <article class="panel postulate-card">
+            <span class="postulate-num">01</span>
+            <h3>Stationary orbits</h3>
+            <p>An electron can revolve around the nucleus only in certain stable orbits <strong>without radiating energy</strong>. Each allowed state has a definite total energy; these are the stationary states. This directly contradicts classical electromagnetic theory — and that is the point.</p>
+            <div class="postulate-formula"><small>No radiation in a stationary state</small>Energy is fixed</div>
+          </article>
+          <article class="panel postulate-card">
+            <span class="postulate-num">02</span>
+            <h3>Quantised angular momentum</h3>
+            <p>The electron revolves only in those orbits whose angular momentum is an integral multiple of <span class="math">h</span>/2π, where <span class="math">h</span> = 6.6 × 10<sup>−34</sup> J s is Planck’s constant. This selects the allowed orbits from all the classically possible ones.</p>
+            <div class="postulate-formula math"><small>Equation 12.5</small>L = <span class="frac"><span class="frac-num">nh</span><span class="frac-den">2π</span></span>, &nbsp; n = 1, 2, 3, …</div>
+          </article>
+          <article class="panel postulate-card">
+            <span class="postulate-num">03</span>
+            <h3>Quantum jumps</h3>
+            <p>An electron may jump from a higher stationary orbit to a lower one. The atom then emits a single photon carrying exactly the energy difference. Conversely, absorbing a photon of the right energy can lift the electron to a higher orbit.</p>
+            <div class="postulate-formula math"><small>Equation 12.6</small>hν = E<sub>i</sub> − E<sub>f</sub>, &nbsp; E<sub>i</sub> &gt; E<sub>f</sub></div>
+          </article>
+        </div>
+
+        <div class="panel derive-panel">
+          <span class="micro-label">From postulates to formulas</span>
+          <h3>Where the Bohr radius and energy levels come from</h3>
+          <p class="micro-note">For hydrogen (Z = 1), combine the classical orbit condition with postulate 2. The algebra takes four short steps.</p>
+          <div class="derive-grid">
+            <div class="derive-step">
+              <span>Step 1 · Force balance</span>
+              <div class="math"><span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>r<sup>2</sup></span></span> = <span class="frac"><span class="frac-num">mv<sup>2</sup></span><span class="frac-den">r</span></span></div>
+              <p>Electrostatic attraction supplies the centripetal force. Rearranged: <span class="math">r = e<sup>2</sup>/(4πε<sub>0</sub>mv<sup>2</sup>)</span>.</p>
+            </div>
+            <div class="derive-step">
+              <span>Step 2 · Postulate 2</span>
+              <div class="math">mvr = <span class="frac"><span class="frac-num">nh</span><span class="frac-den">2π</span></span></div>
+              <p>Angular momentum is quantised. Rearranged: <span class="math">v = nh/(2πmr)</span>.</p>
+            </div>
+            <div class="derive-step">
+              <span>Step 3 · Radius · Eq. 12.7</span>
+              <div class="math">r<sub>n</sub> = <span class="frac"><span class="frac-num">n<sup>2</sup></span><span class="frac-den">m</span></span> <span class="frac"><span class="frac-num">h</span><span class="frac-den">2π</span></span><sup>2</sup> <span class="frac"><span class="frac-num">4πε<sub>0</sub></span><span class="frac-den">e<sup>2</sup></span></span></div>
+              <p>Substitute <span class="math">v</span> into step 1. The allowed radii go as <span class="math">n<sup>2</sup></span>.</p>
+            </div>
+            <div class="derive-step">
+              <span>Step 4 · Energy · Eqs. 12.8–12.10</span>
+              <div class="math">E<sub>n</sub> = −<span class="frac"><span class="frac-num">me<sup>4</sup></span><span class="frac-den">8n<sup>2</sup>ε<sub>0</sub><sup>2</sup>h<sup>2</sup></span></span> = −<span class="frac"><span class="frac-num">13.6</span><span class="frac-den">n<sup>2</sup></span></span> eV</div>
+              <p>Substitute <span class="math">r<sub>n</sub></span> into <span class="math">E = −e<sup>2</sup>/(8πε<sub>0</sub>r)</span>. Numerically: <span class="math">−2.18 × 10<sup>−18</sup>/n<sup>2</sup></span> J.</p>
+            </div>
+          </div>
+          <div class="constants constants--three bohr-keynums">
+            <div class="constant"><span>Bohr radius · n = 1</span><strong><span class="math">a<sub>0</sub></span> = 5.3 × 10<sup>−11</sup> m</strong></div>
+            <div class="constant"><span>Ground-state speed</span><strong><span class="math">v<sub>1</sub></span> = 2.2 × 10<sup>6</sup> m s<sup>−1</sup></strong></div>
+            <div class="constant"><span>Ground-state energy</span><strong><span class="math">E<sub>1</sub></span> = −13.6 eV</strong></div>
+          </div>
+          <p class="fine">The formulas above are for hydrogen (one proton, one electron). Higher-<span class="math">n</span> radii follow <span class="math">r<sub>n</sub> ∝ n<sup>2</sup></span>, speeds <span class="math">v<sub>n</sub> ∝ 1/n</span>, and energies <span class="math">E<sub>n</sub> ∝ −1/n<sup>2</sup></span>.</p>
+        </div>
+
+        <!-- ================= LAB 02 · BOHR ORBIT EXPLORER ================= -->
+        <div class="panel lab" id="bohrLab">
+          <div class="lab-head">
+            <div>
+              <span class="micro-label"><span class="live-dot live-dot--violet"></span> interactive lab · 02</span>
+              <h3>The Bohr atom, level by level</h3>
+              <p>Slide the principal quantum number <span class="math">n</span>. The orbit grows as <span class="math">n<sup>2</sup></span>, the electron slows as <span class="math">1/n</span>, and the energy creeps toward zero from below.</p>
+            </div>
+            <div class="preset-row" role="group" aria-label="Bohr level presets">
+              <span class="preset-label">Jump to a level</span>
+              <button type="button" class="preset-btn is-active" data-bohr-preset="1">n = 1</button>
+              <button type="button" class="preset-btn" data-bohr-preset="2">n = 2</button>
+              <button type="button" class="preset-btn" data-bohr-preset="3">n = 3</button>
+              <button type="button" class="preset-btn" data-bohr-preset="6">n = 6</button>
+            </div>
+          </div>
+          <div class="lab-main">
+            <div class="lab-stage">
+              <div class="stage-corner">
+                <span class="stage-pill" id="bohrPill">n = 1 · ground state</span>
+                <span class="stage-pill stage-pill--dim">orbits schematic</span>
+              </div>
+              <svg class="lab-svg" id="bohrSvg" viewBox="0 0 640 340" role="img" aria-labelledby="bohrTitle bohrDesc">
+                <title id="bohrTitle">Bohr atom orbit explorer</title>
+                <desc id="bohrDesc">Concentric allowed orbits around a central proton. The selected orbit is highlighted and carries the revolving electron; radius, speed and energy are shown as readouts.</desc>
+                <g id="bohrScene"></g>
+              </svg>
+              <div class="stage-legend">
+                <span><i class="legend-dot legend-dot--electron"></i>electron</span>
+                <span><i class="legend-dot legend-dot--nucleus"></i>proton</span>
+                <span class="stage-note" id="bohrStageNote">orbit spacing is schematic — real radius ∝ n²</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control">
+                <div class="control-row"><label for="bohrN">Principal quantum number n</label><output id="bohrNOut" for="bohrN">1</output></div>
+                <input type="range" id="bohrN" class="range range--blue" min="1" max="6" step="1" value="1">
+                <div class="range-ends"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+                <p class="control-hint">Each value of n is one allowed stationary orbit of hydrogen.</p>
+              </div>
+              <div class="bohr-mini-readouts" aria-hidden="true">
+                <div><span>Radius r<sub>n</sub></span><strong id="bohrRadiusMini">0.0529 nm</strong></div>
+                <div><span>Speed v<sub>n</sub></span><strong id="bohrSpeedMini">2.18 × 10⁶ m s⁻¹</strong></div>
+                <div><span>Energy to ionise from n</span><strong id="bohrIonMini">13.60 eV</strong></div>
+              </div>
+              <p class="control-hint">Hydrogen (Z = 1): <span class="math">r<sub>n</sub> = n<sup>2</sup>a<sub>0</sub></span>, <span class="math">v<sub>n</sub> = v<sub>1</sub>/n</span>, <span class="math">E<sub>n</sub> = −13.6/n<sup>2</sup> eV</span>.</p>
+            </div>
+          </div>
+          <div class="lab-bottom">
+            <div class="lab-graph-card">
+              <div class="lab-graph-head">
+                <span class="micro-label micro-label--light">Energy-level ladder</span>
+                <span class="micro-label micro-label--dim">E<sub>n</sub> in eV</span>
+              </div>
+              <svg id="bohrGraph" viewBox="0 0 440 250" role="img" aria-label="Hydrogen energy levels from n = 1 at minus 13.6 electron volts up to the ionisation limit at 0 electron volts. The selected level is highlighted."></svg>
+            </div>
+            <div class="lab-readouts">
+              <div class="readout-grid">
+                <div class="readout"><span>Energy E<sub>n</sub></span><strong id="bohrE">−13.60</strong><small>eV</small></div>
+                <div class="readout"><span>Radius r<sub>n</sub></span><strong id="bohrR">52.9</strong><small>pm</small></div>
+                <div class="readout"><span>Speed v<sub>n</sub></span><strong id="bohrV">2.18 × 10⁶</strong><small>m s⁻¹</small></div>
+                <div class="readout readout--accent"><span>Ionisation energy from n</span><strong id="bohrIon">13.60</strong><small>eV</small></div>
+              </div>
+              <div class="lab-status is-on" id="bohrStatus" aria-live="polite"></div>
+              <div class="lab-try">
+                <span class="micro-label">Try this</span>
+                <p>Compare n = 1 and n = 2: the radius quadruples and the speed halves, but the energy rises only from −13.6 eV to −3.40 eV. Outer orbits are big and loosely bound.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 05 · ENERGY LEVELS ============================== -->
+    <section class="section section--mint" id="levels">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">05</span><span>Energy levels</span><span class="section-ref">§ 12.4.1</span></div>
+          <h2>The hydrogen <em>energy ladder</em></h2>
+          <p class="section-lead">Put <span class="math">n = 1, 2, 3, …</span> into <span class="math">E<sub>n</sub> = −13.6/n<sup>2</sup></span> eV and the allowed energies appear. The lowest rung is the ground state; higher rungs crowd together as they approach 0 eV, where the electron becomes free.</p>
+        </header>
+
+        <div class="levels-grid">
+          <div class="panel levels-diagram">
+            <svg id="levelDiagram" viewBox="0 0 760 430" role="img" aria-labelledby="levelTitle levelDesc">
+              <title id="levelTitle">Energy level diagram of the hydrogen atom</title>
+              <desc id="levelDesc">Energy levels from n = 1 at minus 13.6 electron volts through n = 2 at minus 3.40, n = 3 at minus 1.51, n = 4 at minus 0.85, to n = infinity at 0 electron volts. Arrows from the ground state mark the excitation energies 10.2, 12.09, 12.75 and 13.6 electron volts. Above 0 electron volts is a shaded continuum of free-electron states.</desc>
+              <defs>
+                <marker id="levelArrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#c33d25"/></marker>
+              </defs>
+              <!-- continuum -->
+              <rect x="92" y="46" width="596" height="74" rx="10" fill="rgba(22,138,117,0.08)"/>
+              <text x="104" y="65" fill="#168a75" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em">CONTINUUM · ELECTRON FREE (E ≥ 0)</text>
+              <line x1="92" y1="120" x2="688" y2="120" stroke="#168a75" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="82" y="124" text-anchor="end" fill="#168a75" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">∞</text>
+              <text x="698" y="124" fill="#168a75" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">0 eV</text>
+              <!-- excited levels -->
+              <g stroke="rgba(20,33,61,0.26)" stroke-width="1.5" stroke-linecap="round">
+                <line x1="92" y1="156" x2="688" y2="156"/>
+                <line x1="92" y1="177" x2="688" y2="177"/>
+                <line x1="92" y1="205" x2="688" y2="205"/>
+                <line x1="92" y1="242" x2="688" y2="242"/>
+                <line x1="92" y1="292" x2="688" y2="292"/>
+              </g>
+              <g font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#697387">
+                <text x="82" y="160" text-anchor="end">n = 6</text><text x="698" y="160">−0.38 eV</text>
+                <text x="82" y="181" text-anchor="end">n = 5</text><text x="698" y="181">−0.54 eV</text>
+                <text x="82" y="209" text-anchor="end">n = 4</text><text x="698" y="209">−0.85 eV</text>
+                <text x="82" y="246" text-anchor="end">n = 3</text><text x="698" y="246">−1.51 eV</text>
+                <text x="82" y="296" text-anchor="end">n = 2</text><text x="698" y="296">−3.40 eV</text>
+              </g>
+              <!-- ground level -->
+              <line x1="92" y1="370" x2="688" y2="370" stroke="#14213d" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="82" y="374" text-anchor="end" fill="#14213d" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">n = 1</text>
+              <text x="698" y="374" fill="#14213d" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">−13.60 eV</text>
+              <circle cx="136" cy="370" r="12" fill="rgba(47,85,212,0.16)"/>
+              <circle cx="136" cy="370" r="5" fill="#2f55d4" stroke="#fff" stroke-width="1.6"/>
+              <text x="136" y="394" text-anchor="middle" fill="#2f55d4" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600">ground state</text>
+              <!-- excitation + ionisation arrows -->
+              <g stroke="#c33d25" stroke-width="2.2" stroke-linecap="round" marker-end="url(#levelArrow)">
+                <line x1="218" y1="362" x2="218" y2="299"/>
+                <line x1="322" y1="362" x2="322" y2="249"/>
+                <line x1="426" y1="362" x2="426" y2="212"/>
+                <line x1="544" y1="362" x2="544" y2="128"/>
+              </g>
+              <g font-family="'JetBrains Mono', monospace">
+                <text x="228" y="325" fill="#697387" font-size="9.5" font-weight="600">n = 2</text>
+                <text x="228" y="340" fill="#c33d25" font-size="11.5" font-weight="700">10.2 eV</text>
+                <text x="332" y="299" fill="#697387" font-size="9.5" font-weight="600">n = 3</text>
+                <text x="332" y="314" fill="#c33d25" font-size="11.5" font-weight="700">12.09 eV</text>
+                <text x="436" y="280" fill="#697387" font-size="9.5" font-weight="600">n = 4</text>
+                <text x="436" y="295" fill="#c33d25" font-size="11.5" font-weight="700">12.75 eV</text>
+                <text x="554" y="238" fill="#697387" font-size="9.5" font-weight="600">to ∞</text>
+                <text x="554" y="253" fill="#c33d25" font-size="11.5" font-weight="700">13.6 eV</text>
+                <text x="554" y="266" fill="#697387" font-size="9" font-weight="600">ionise</text>
+              </g>
+            </svg>
+            <p class="diagram-hint">Fig. 12.7 style energy-level diagram. Spacing is schematic so the crowding near 0 eV is visible. The four upward arrows from the ground state show how much energy is needed to reach n = 2, 3, 4, and to ionise the atom.</p>
+          </div>
+          <div class="levels-side">
+            <article class="callout callout--key">
+              <span class="callout-tag">Ground state &amp; ionisation</span>
+              <p>The lowest state (<span class="math">n = 1</span>) has <span class="math">E<sub>1</sub> = −13.6 eV</span>. The minimum energy needed to free the electron from the ground state is therefore <strong>13.6 eV</strong> — the ionisation energy of hydrogen. Bohr’s prediction agrees beautifully with experiment.</p>
+            </article>
+            <article class="callout callout--analogy">
+              <span class="callout-tag">Excitation from the ground state</span>
+              <p><span class="math">n = 2</span>: <span class="math">E<sub>2</sub> = −3.40 eV</span>, so it takes <span class="math">10.2 eV</span>. <span class="math">n = 3</span>: <span class="math">E<sub>3</sub> = −1.51 eV</span>, so it takes <span class="math">12.09 eV</span>. In general, excitation from the ground state to level <span class="math">n</span> costs <span class="math">13.6(1 − 1/n<sup>2</sup>)</span> eV.</p>
+            </article>
+            <article class="callout callout--trap">
+              <span class="callout-tag">Trap · ionising an excited atom</span>
+              <p>Once the electron is already in level <span class="math">n</span>, the energy needed to remove it is only <span class="math">13.6/n<sup>2</sup></span> eV. From <span class="math">n = 2</span> that is <strong>3.40 eV</strong>, not 13.6 eV. Excitation raises the energy; excited atoms are much easier to ionise.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="panel table-panel">
+          <span class="micro-label">Numbers to know</span>
+          <h3>The first few rungs of hydrogen</h3>
+          <div class="table-wrap">
+            <table class="cheat-table">
+              <thead>
+                <tr><th scope="col">Level n</th><th scope="col">Energy E<sub>n</sub></th><th scope="col">Energy from ground (n = 1)</th><th scope="col">Energy to ionise from n</th><th scope="col">Name</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>−13.60 eV</td><td>0</td><td>13.60 eV</td><td><strong>Ground state</strong></td></tr>
+                <tr><td><strong>2</strong></td><td>−3.40 eV</td><td>10.20 eV</td><td>3.40 eV</td><td>First excited state</td></tr>
+                <tr><td><strong>3</strong></td><td>−1.51 eV</td><td>12.09 eV</td><td>1.51 eV</td><td>Second excited state</td></tr>
+                <tr><td><strong>4</strong></td><td>−0.85 eV</td><td>12.75 eV</td><td>0.85 eV</td><td>Third excited state</td></tr>
+                <tr><td><strong>5</strong></td><td>−0.54 eV</td><td>13.06 eV</td><td>0.54 eV</td><td>—</td></tr>
+                <tr><td><strong>6</strong></td><td>−0.38 eV</td><td>13.22 eV</td><td>0.38 eV</td><td>—</td></tr>
+                <tr><td><strong>∞</strong></td><td>0 eV</td><td>13.60 eV</td><td>0</td><td><strong>Ionisation limit</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">Above <span class="math">E = 0</span> the electron is free and may have <em>any</em> total energy — that is a continuum of states, not more rungs. At room temperature most hydrogen atoms sit in the ground state; collisions or absorbed photons are needed to excite them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 06 · LINE SPECTRA ============================== -->
+    <section class="section section--coral" id="spectra">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">06</span><span>Atomic spectra &amp; the hydrogen lines</span><span class="section-ref">§ 12.3 &amp; § 12.5</span></div>
+          <h2>Hydrogen’s barcode of <em>light</em></h2>
+          <p class="section-lead">Excited hydrogen does not glow white. It emits a handful of sharp wavelengths — bright lines on a dark background. Bohr’s third postulate explains why: each line is one photon carrying the exact energy gap between two levels.</p>
+        </header>
+
+        <div class="panel spectra-panel">
+          <div class="panel-head-row">
+            <div>
+              <span class="micro-label">§ 12.3 · Emission vs absorption</span>
+              <h3>Same gaps, same wavelengths</h3>
+            </div>
+            <p class="panel-side-text">Pass white light through hydrogen gas and the very wavelengths the gas emits come back as <strong>dark absorption lines</strong>. The spectrum is a fingerprint for the element.</p>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-label"><strong>Emission spectrum</strong><span>hot, rarefied hydrogen gas</span></div>
+            <div class="spectrum-bar spectrum-bar--emission" aria-hidden="true">
+              <span class="spec-line" style="--pos:86.34%; --col:#ff5a47"></span>
+              <span class="spec-line" style="--pos:33.16%; --col:#35c7c0"></span>
+              <span class="spec-line" style="--pos:16.88%; --col:#5b6bff"></span>
+              <span class="spec-line" style="--pos:9.44%; --col:#a06bff"></span>
+            </div>
+          </div>
+          <div class="spectrum-row">
+            <div class="spectrum-label"><strong>Absorption spectrum</strong><span>white light through hydrogen gas</span></div>
+            <div class="spectrum-bar spectrum-bar--absorption" aria-hidden="true">
+              <span class="spec-line" style="--pos:86.34%"></span>
+              <span class="spec-line" style="--pos:33.16%"></span>
+              <span class="spec-line" style="--pos:16.88%"></span>
+              <span class="spec-line" style="--pos:9.44%"></span>
+            </div>
+          </div>
+          <div class="spectrum-ticks" aria-hidden="true"><span>380 nm</span><span>440</span><span>500</span><span>560</span><span>620</span><span>700 nm</span></div>
+          <p class="spectrum-note">Visible hydrogen lines (the Balmer family, ending on <span class="math">n<sub>f</sub> = 2</span>): <strong>656 nm</strong> red, <strong>486 nm</strong> blue-green, <strong>434 nm</strong> violet, <strong>410 nm</strong> violet. Other transitions emit in the ultraviolet (ending on <span class="math">n<sub>f</sub> = 1</span>) or infrared (ending on <span class="math">n<sub>f</sub> ≥ 3</span>) and are invisible to the eye.</p>
+        </div>
+
+        <div class="panel" style="margin-bottom:22px">
+          <div class="formula-strip" style="margin:0">
+            <div class="formula-strip-main math">hν<sub>if</sub> = E<sub>n<sub>i</sub></sub> − E<sub>n<sub>f</sub></sub><small>Equation 12.11 · one photon per jump</small></div>
+            <div class="formula-strip-eq">Both quantum numbers are integers, so the energy gaps — and therefore the frequencies and wavelengths — are discrete. That is exactly what a line spectrum is.</div>
+            <div class="formula-strip-unit"><strong>Emission:</strong> the electron drops from <span class="math">n<sub>i</sub></span> to a lower <span class="math">n<sub>f</sub></span>; a photon of energy <span class="math">E<sub>n<sub>i</sub></sub> − E<sub>n<sub>f</sub></sub></span> leaves. <strong>Absorption:</strong> a photon of precisely that energy lifts the electron back up. Too little or too much energy and the photon is not absorbed by that transition.</div>
+          </div>
+        </div>
+
+        <!-- ================= LAB 03 · HYDROGEN LINE GENERATOR ================= -->
+        <div class="panel lab" id="spectrumLab">
+          <div class="lab-head">
+            <div>
+              <span class="micro-label"><span class="live-dot"></span> interactive lab · 03</span>
+              <h3>Emit a hydrogen line</h3>
+              <p>Choose the upper level <span class="math">n<sub>i</sub></span> and the lower level <span class="math">n<sub>f</sub></span>. The electron drops, the energy gap becomes one photon — and you get its wavelength, frequency and colour.</p>
+            </div>
+            <div class="preset-row" role="group" aria-label="Spectral line presets">
+              <span class="preset-label">Classic lines</span>
+              <button type="button" class="preset-btn" data-spec-preset="2-1">Lyman α</button>
+              <button type="button" class="preset-btn is-active" data-spec-preset="3-2">Balmer α</button>
+              <button type="button" class="preset-btn" data-spec-preset="4-3">Paschen α</button>
+              <button type="button" class="preset-btn" data-spec-preset="3-1">Lyman β</button>
+            </div>
+          </div>
+          <div class="lab-main">
+            <div class="lab-stage">
+              <div class="stage-corner">
+                <span class="stage-pill" id="specPill">3 → 2 · Balmer</span>
+                <span class="stage-pill stage-pill--dim">one photon out</span>
+              </div>
+              <svg class="lab-svg" id="specSvg" viewBox="0 0 640 360" role="img" aria-labelledby="specTitle specDesc">
+                <title id="specTitle">Hydrogen energy-level transition and the emitted photon</title>
+                <desc id="specDesc">An energy-level ladder shows an arrow dropping from the chosen upper level to the chosen lower level. The emitted photon is drawn as a wave leaving to the right, with its wavelength and colour labelled.</desc>
+                <g id="specScene"></g>
+              </svg>
+              <div class="stage-legend">
+                <span><i class="legend-dot legend-dot--electron"></i>energy levels of hydrogen</span>
+                <span><i class="legend-dot legend-dot--photon"></i>emitted photon</span>
+                <span class="stage-note" id="specStageNote">visible red line</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control">
+                <label for="specUpper">Upper level n<sub>i</sub> (start)</label>
+                <select id="specUpper" class="select">
+                  <option value="2">n = 2</option>
+                  <option value="3" selected>n = 3</option>
+                  <option value="4">n = 4</option>
+                  <option value="5">n = 5</option>
+                  <option value="6">n = 6</option>
+                </select>
+                <p class="control-hint">The electron must start above the lower level.</p>
+              </div>
+              <div class="control">
+                <label for="specLower">Lower level n<sub>f</sub> (end)</label>
+                <select id="specLower" class="select">
+                  <option value="1">n = 1</option>
+                  <option value="2" selected>n = 2</option>
+                </select>
+                <p class="control-hint">The photon energy is <span class="math">13.6(1/n<sub>f</sub><sup>2</sup> − 1/n<sub>i</sub><sup>2</sup>)</span> eV.</p>
+              </div>
+              <div class="control">
+                <span class="control-label">Photon produced</span>
+                <div class="spec-swatch-row"><span class="spec-swatch" id="specSwatch" aria-hidden="true"></span><strong id="specColourName">red · visible</strong></div>
+                <p class="control-hint">Ultraviolet lines lie below 380 nm; infrared lines lie above 700 nm. Both are invisible.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lab-bottom">
+            <div class="lab-graph-card spec-graph-card">
+              <div class="lab-graph-head">
+                <span class="micro-label micro-label--light">Where the line lands</span>
+                <span class="micro-label micro-label--dim">visible 380–700 nm</span>
+              </div>
+              <div class="spec-scale" aria-hidden="true">
+                <span class="spec-marker-label" id="specMarkerLabel" style="--pos:86.3%">656 nm</span>
+                <div class="spec-scale-bar">
+                  <span class="spec-scale-marker" id="specMarker" style="--pos:86.3%"></span>
+                </div>
+                <div class="spec-scale-ticks"><span>380</span><span>440</span><span>500</span><span>560</span><span>620</span><span>700 nm</span></div>
+              </div>
+              <p class="spec-scale-note" id="specScaleNote">In the visible range: the red Balmer-α line at 656 nm.</p>
+            </div>
+            <div class="lab-readouts">
+              <div class="readout-grid">
+                <div class="readout"><span>Energy gap ΔE</span><strong id="specDE">1.89</strong><small>eV</small></div>
+                <div class="readout readout--accent"><span>Wavelength λ</span><strong id="specLambda">656</strong><small>nm</small></div>
+                <div class="readout"><span>Frequency ν</span><strong id="specNu">4.57 × 10¹⁴</strong><small>Hz</small></div>
+                <div class="readout"><span>Series</span><strong id="specSeries">Balmer</strong><small id="specSeriesNote">n<sub>f</sub> = 2</small></div>
+              </div>
+              <div class="lab-status is-on" id="specStatus" aria-live="polite"></div>
+              <div class="lab-try">
+                <span class="micro-label">Try this</span>
+                <p>Hold the lower level at n<sub>f</sub> = 2 and raise the upper level from 3 to 6. The lines move toward the violet end and bunch up — the Balmer series converging to a limit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fine" style="margin-top:16px">The chapter itself uses only energy gaps and wavelengths (Eq. 12.11). Series names such as <em>Lyman</em> and <em>Balmer</em>, and the Greek line labels, are the standard names used in later physics — useful for recognising questions, but the number that earns marks is the one you calculate from <span class="math">ΔE</span>.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 07 · DE BROGLIE ============================== -->
+    <section class="section section--teal" id="waves">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">07</span><span>de Broglie explains Bohr’s second postulate</span><span class="section-ref">§ 12.6</span></div>
+          <h2>Why only some orbits? <em>Standing waves.</em></h2>
+          <p class="section-lead">Of all Bohr’s postulates, the strangest is the rule <span class="math">L = nh/2π</span>. Why should angular momentum come in multiples of <span class="math">h/2π</span> and nothing else? Ten years later, Louis de Broglie found the answer in the wave nature of matter.</p>
+        </header>
+
+        <div class="panel wave-derive-panel">
+          <div>
+            <span class="micro-label">§ 12.6 · The wave argument</span>
+            <h3>An electron orbit that closes on itself</h3>
+            <p>de Broglie argued in 1923 that an electron in a circular orbit must be seen as a particle wave. Like waves on a plucked string, only certain wavelengths survive: the wave must close on itself after one lap, or it interferes with itself and its amplitude dies away. For an electron in the <span class="math">n</span>th orbit of radius <span class="math">r<sub>n</sub></span>, the round trip is the circumference <span class="math">2πr<sub>n</sub></span>.</p>
+            <div class="steps">
+              <div class="derive-line"><b>01</b><div><strong>Whole wavelengths fit:</strong> <span class="math">2πr<sub>n</sub> = nλ</span>, where <span class="math">n = 1, 2, 3, …</span> (Eq. 12.12).</div></div>
+              <div class="derive-line"><b>02</b><div><strong>de Broglie relation:</strong> <span class="math">λ = h/p = h/(mv<sub>n</sub>)</span> for the electron’s matter wave.</div></div>
+              <div class="derive-line"><b>03</b><div><strong>Substitute:</strong> <span class="math">2πr<sub>n</sub> = n h/(mv<sub>n</sub>)</span>, which rearranges to <span class="math">m v<sub>n</sub> r<sub>n</sub> = nh/2π</span>.</div></div>
+              <div class="derive-line"><b>04</b><div><strong>There it is:</strong> that is exactly Bohr’s quantisation condition (Eq. 12.5). The mysterious postulate is the condition for a standing wave.</div></div>
+            </div>
+          </div>
+          <div class="callout-stack">
+            <article class="callout callout--key">
+              <span class="callout-tag">The idea in one line</span>
+              <p>Allowed orbits are the circular standing waves of the electron: <strong>circumference = whole number of de Broglie wavelengths</strong>. Only resonant waves can persist; every other wavelength cancels itself out.</p>
+            </article>
+            <article class="callout callout--story">
+              <span class="callout-tag">Timeline</span>
+              <p>Bohr proposed the quantisation rule in 1913 without deriving it. de Broglie explained it in 1923. C. J. Davisson and L. H. Germer confirmed the wave nature of electrons experimentally in 1927.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- ================= LAB 04 · STANDING WAVE ================= -->
+        <div class="panel lab" id="waveLab">
+          <div class="lab-head">
+            <div>
+              <span class="micro-label"><span class="live-dot live-dot--mint"></span> interactive lab · 04</span>
+              <h3>Standing waves on a circular orbit</h3>
+              <p>A circular orbit can hold an electron wave only if a whole number of de Broglie wavelengths fits around its circumference. Slide through whole and half numbers and watch the pattern close — or miss.</p>
+            </div>
+            <div class="preset-row" role="group" aria-label="Standing wave presets">
+              <span class="preset-label">Good fits — and one misfit</span>
+              <button type="button" class="preset-btn" data-wave-preset="2">n = 2</button>
+              <button type="button" class="preset-btn is-active" data-wave-preset="4">n = 4</button>
+              <button type="button" class="preset-btn" data-wave-preset="5">n = 5</button>
+              <button type="button" class="preset-btn" data-wave-preset="4.5">Try 4.5</button>
+            </div>
+          </div>
+          <div class="lab-main">
+            <div class="lab-stage">
+              <div class="stage-corner">
+                <span class="stage-pill" id="wavePill">n = 4 · closed wave</span>
+                <span class="stage-pill stage-pill--dim">de Broglie picture</span>
+              </div>
+              <svg class="lab-svg" id="waveSvg" viewBox="0 0 640 340" role="img" aria-labelledby="waveTitle waveDesc">
+                <title id="waveTitle">Standing electron wave on a circular orbit</title>
+                <desc id="waveDesc">A wave is drawn around a dashed circular orbit. When a whole number of wavelengths fits, the curve closes smoothly into petals. When a fractional number is chosen, the two ends do not meet, showing that the wave cancels itself out.</desc>
+                <g id="waveScene"></g>
+              </svg>
+              <div class="stage-legend">
+                <span><i class="legend-dot legend-dot--photon"></i>electron wave</span>
+                <span><i class="legend-dot legend-dot--dashed"></i>orbit path</span>
+                <span class="stage-note" id="waveStageNote">4 wavelengths fit exactly</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control">
+                <div class="control-row"><label for="waveN">Wavelengths around the orbit</label><output id="waveNOut" for="waveN">4</output></div>
+                <input type="range" id="waveN" class="range range--mint" min="1" max="8" step="0.5" value="4">
+                <div class="range-ends"><span>1</span><span>whole numbers close →</span><span>8</span></div>
+                <p class="control-hint">Whole numbers give a closed standing wave. Half numbers leave the ends out of step.</p>
+              </div>
+              <div class="wave-note">
+                <span class="micro-label">The fit condition</span>
+                <div class="math wave-fit">2πr<sub>n</sub> = nλ</div>
+                <p>If the wave returns to its starting point out of step with itself, it interferes destructively and cancels. No standing wave → no allowed orbit.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lab-bottom">
+            <div class="lab-graph-card wave-card">
+              <div class="lab-graph-head">
+                <span class="micro-label micro-label--light">From wave to Bohr</span>
+                <span class="micro-label micro-label--dim">same condition</span>
+              </div>
+              <div class="math wave-step">2πr<sub>n</sub> = nλ</div>
+              <div class="math wave-step">λ = h / (mv<sub>n</sub>)</div>
+              <div class="math wave-step">m v<sub>n</sub> r<sub>n</sub> = nh / 2π</div>
+              <p class="wave-caption">The last line is Bohr’s second postulate. The wave picture does not add a new rule — it explains where the rule came from.</p>
+            </div>
+            <div class="lab-readouts">
+              <div class="readout-grid">
+                <div class="readout"><span>Wavelengths around orbit</span><strong id="waveCount">4</strong><small>λ</small></div>
+                <div class="readout readout--accent" id="waveFitBox"><span>Closed standing wave?</span><strong id="waveFit">Yes</strong><small id="waveFitNote">resonant</small></div>
+                <div class="readout"><span>Hydrogen orbit r<sub>n</sub></span><strong id="waveR">0.846</strong><small>nm</small></div>
+                <div class="readout"><span>de Broglie λ</span><strong id="waveLambda">1.33</strong><small>nm</small></div>
+              </div>
+              <div class="lab-status is-on" id="waveStatus" aria-live="polite"></div>
+              <div class="lab-try">
+                <span class="micro-label">Try this</span>
+                <p>Set the slider to 4, then to 4.5: the extra half wavelength means the two ends of the wave are exactly out of step at the join. That orbit is not allowed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============================== 08 · FINE PRINT ============================== -->
+    <section class="section section--mint" id="fine-print">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">08</span><span>Fine print &amp; the bigger picture</span><span class="section-ref">§ 12.6 · Summary</span></div>
+          <h2>Where Bohr’s model <em>stops working</em></h2>
+          <p class="section-lead">Bohr’s atom is one of the great halfway houses of physics: it gets hydrogen almost exactly right and fails as soon as a second electron walks into the room. Knowing exactly where and why it breaks is part of the chapter — and a favourite exam question.</p>
+        </header>
+
+        <div class="limits-grid">
+          <article class="panel limit-card">
+            <span class="limit-icon">01</span>
+            <h3>Only hydrogenic atoms — one electron</h3>
+            <p>Bohr’s model works for hydrogen and other hydrogenic ions: a nucleus of charge <span class="math">+Ze</span> with a <em>single</em> electron (He<sup>+</sup>, Li<sup>2+</sup>, and so on). It cannot be extended even to helium, with just two electrons.</p>
+            <p class="limit-foot"><strong>Why it fails:</strong> Bohr includes only the electron–nucleus attraction. In a multi-electron atom, each electron also repels every other electron — and the electron–electron force is comparable to the electron–nucleus force, because the charges and distances are of similar size. In the solar system, by contrast, planet–planet gravity is negligible next to the Sun’s pull.</p>
+          </article>
+          <article class="panel limit-card">
+            <span class="limit-icon">02</span>
+            <h3>No explanation of line intensities</h3>
+            <p>Bohr’s model predicts the <em>frequencies</em> of hydrogen’s lines beautifully, but not their <strong>relative intensities</strong>. In hydrogen’s visible spectrum some lines are strong and others faint — some transitions are simply more likely than others.</p>
+            <p class="limit-foot"><strong>Why it fails:</strong> the model has no way to calculate how often a given transition occurs. That needs the full machinery of quantum mechanics, where an electron in an atom is described by a wavefunction — a probability cloud rather than a definite orbit.</p>
+          </article>
+        </div>
+
+        <div class="panel summary-panel">
+          <span class="micro-label">Chapter summary · in nine sentences</span>
+          <h3>Atoms in a nutshell</h3>
+          <ol class="summary-list">
+            <li>An atom as a whole is electrically neutral: it contains equal amounts of positive and negative charge.</li>
+            <li>In Thomson’s model an atom is a spherical cloud of positive charge with electrons embedded in it.</li>
+            <li>In Rutherford’s model nearly all the mass and all the positive charge sit in a tiny nucleus — about one ten-thousandth the size of the atom — with electrons revolving around it.</li>
+            <li>The Rutherford model has two fatal problems: an orbiting electron should radiate and spiral into the nucleus, and it cannot explain line spectra.</li>
+            <li>A rarefied excited gas emits a line spectrum — isolated sharp lines that act as a fingerprint of the element.</li>
+            <li>Bohr kept the nuclear atom and added three postulates: stationary orbits, quantised angular momentum <span class="math">L = nh/2π</span>, and frequency <span class="math">hν = E<sub>i</sub> − E<sub>f</sub></span> for a jump.</li>
+            <li>Allowed radii and energies are quantised: <span class="math">r<sub>n</sub> = (n<sup>2</sup>/m)(h/2π)<sup>2</sup>(4πε<sub>0</sub>/e<sup>2</sup>)</span> and <span class="math">E<sub>n</sub> = −me<sup>4</sup>/(8n<sup>2</sup>ε<sub>0</sub><sup>2</sup>h<sup>2</sup>) = −13.6/n<sup>2</sup></span> eV. The <span class="math">n = 1</span> state is the ground state.</li>
+            <li>de Broglie explained the quantisation condition with matter waves: an orbit is allowed when a whole number of electron wavelengths fits around it, <span class="math">2πr<sub>n</sub> = nλ</span>.</li>
+            <li>Bohr’s model applies only to hydrogenic atoms and cannot explain relative line intensities; complex atoms need quantum mechanics.</li>
+          </ol>
+        </div>
+
+        <div class="panel ponder-panel" id="ponder">
+          <span class="micro-label">Points to ponder · straight from the NCERT margins</span>
+          <h3>Seven questions worth sitting with</h3>
+          <p class="micro-note">Open each one after you have tried to answer it yourself. These are the ideas that separate a formula-memoriser from someone who understands the physics.</p>
+          <div class="ponder-list">
+            <details class="ponder">
+              <summary><span class="ponder-num">01</span><span class="ponder-title">Both early models are unstable — for different reasons. Why?</span></summary>
+              <div class="ponder-body">
+                <p>In Thomson’s model the positive charge is a diffuse cloud and the electrons are embedded in it. Push an electron slightly off-centre and the electrostatic force pulls it back only weakly; more carefully, the configuration is not a set of stable equilibrium points for all the electrons at once. It is electrostatically unstable.</p>
+                <p>Rutherford’s model has the opposite problem: an orbiting electron is constantly accelerating, so it must radiate electromagnetic energy and spiral inward. It is unstable because of radiation.</p>
+              </div>
+            </details>
+            <details class="ponder">
+              <summary><span class="ponder-num">02</span><span class="ponder-title">Why quantise angular momentum — and not some other quantity?</span></summary>
+              <div class="ponder-body">
+                <p>Planck’s constant <span class="math">h</span> has the dimensions of angular momentum (<span class="math">m v r</span> has units kg m² s⁻¹, the same as J s). For a circular orbit, angular momentum is the natural dynamical quantity describing the motion. So requiring <span class="math">L</span> to come in multiples of <span class="math">h/2π</span> is the most natural quantum rule available.</p>
+              </div>
+            </details>
+            <details class="ponder">
+              <summary><span class="ponder-num">03</span><span class="ponder-title">What does modern quantum mechanics replace Bohr’s orbits with?</span></summary>
+              <div class="ponder-body">
+                <p>Bohr’s definite circular orbits are inconsistent with the uncertainty principle — an electron cannot simultaneously have a precise position on a circle and a definite momentum. Quantum mechanics replaces each orbit with a region where the electron may be found with high probability: an orbital or probability cloud, not a track.</p>
+              </div>
+            </details>
+            <details class="ponder">
+              <summary><span class="ponder-num">04</span><span class="ponder-title">Why does the solar-system analogy work for hydrogen but break for helium?</span></summary>
+              <div class="ponder-body">
+                <p>The Sun is vastly more massive than any planet, so planet–planet gravity is negligible compared with the Sun’s pull on each planet. In an atom, an electron’s charge is the same order as the nuclear charge seen by a single electron, and inter-electron distances are comparable to electron–nucleus distances. So the electron–electron repulsion is comparable to the electron–nucleus attraction, and cannot be ignored in a two-electron atom like helium.</p>
+              </div>
+            </details>
+            <details class="ponder">
+              <summary><span class="ponder-num">05</span><span class="ponder-title">Bohr used one quantum number <span class="math">n</span>. What does quantum mechanics use?</span></summary>
+              <div class="ponder-body">
+                <p>In quantum mechanics a state is labelled by four quantum numbers <span class="math">(n, l, m, s)</span>, and one energy level may correspond to several distinct states. For a pure Coulomb potential, as in hydrogen, the energy depends only on <span class="math">n</span> — which is why Bohr’s single-<span class="math">n</span> formula still gives the right energies.</p>
+              </div>
+            </details>
+            <details class="ponder">
+              <summary><span class="ponder-num">06</span><span class="ponder-title">Is the frequency of revolution equal to the frequency of the spectral line?</span></summary>
+              <div class="ponder-body">
+                <p>No. In Bohr’s model a spectral line has frequency <span class="math">ν = (E<sub>i</sub> − E<sub>f</sub>)/h</span>, not the electron’s revolution frequency. This contradicts classical expectation, where an orbiting charge radiates at its revolution frequency. The two coincide only in the classical limit of transitions between very large quantum numbers (<span class="math">n → n − 1</span> with <span class="math">n</span> very large) — a hint that Bohr’s model is a semiclassical bridge to quantum mechanics.</p>
+              </div>
+            </details>
+            <details class="ponder">
+              <summary><span class="ponder-num">07</span><span class="ponder-title">If the Bohr model is not strictly correct, why do we still bother with it?</span></summary>
+              <div class="ponder-body">
+                <p>Three reasons. First, from just three postulates it accounts for almost all the general features of the hydrogen spectrum — energies, radii and line frequencies all come out right. Second, it uses many concepts from classical physics, so it connects what you already know to the quantum world. Third, it shows how a theoretical physicist sometimes has to set a difficulty aside and follow an idea whose predictions agree with experiment, hoping to explain the ignored problem later.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 09 · EXAM ROOM ============================== -->
+    <section class="section section--blue section--exam" id="exam-room">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-kicker"><span class="section-num">09</span><span>The exam room</span><span class="section-ref">revise · practise · check</span></div>
+          <h2>Everything important, <em>on a few screens</em></h2>
+          <p class="section-lead">Formula sheet → constants → units &amp; traps cheat table → a 10-question quiz → all nine NCERT exercise walkthroughs. Use the print button if you want a paper copy.</p>
+        </header>
+
+        <!-- Formula sheet -->
+        <div class="panel formula-panel" id="formula-sheet">
+          <div class="panel-head-row">
+            <div>
+              <span class="micro-label">One-page formula sheet</span>
+              <h3>Six relationships run this whole chapter</h3>
+            </div>
+            <p class="panel-side-text">Learn what each symbol means and <em>when</em> to reach for it — not just the shape of the formula.</p>
+          </div>
+          <div class="formula-grid">
+            <article class="formula-card">
+              <span class="formula-tag">Coulomb force on an α-particle</span>
+              <div class="formula-big math">F = <span class="frac"><span class="frac-num">1</span><span class="frac-den">4πε<sub>0</sub></span></span> <span class="frac"><span class="frac-num">(2e)(Ze)</span><span class="frac-den">r<sup>2</sup></span></span></div>
+              <p>Between an α-particle (charge +2e) and a nucleus (charge Ze), separated by <span class="math">r</span>. Repulsive. Atomic electrons are too light to change the scattering.</p>
+            </article>
+            <article class="formula-card formula-card--accent">
+              <span class="formula-tag">Distance of closest approach</span>
+              <div class="formula-big math">d = <span class="frac"><span class="frac-num">2Ze<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>K</span></span></div>
+              <p>For a head-on shot: initial kinetic energy <span class="math">K</span> turns entirely into potential energy. Gives an <strong>upper limit</strong> on nuclear size, not the radius itself.</p>
+            </article>
+            <article class="formula-card">
+              <span class="formula-tag">Orbit in the nuclear model</span>
+              <div class="formula-big math">r = <span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>mv<sup>2</sup></span></span></div>
+              <div class="formula-big formula-big--small math">E = K + U = −<span class="frac"><span class="frac-num">e<sup>2</sup></span><span class="frac-den">8πε<sub>0</sub>r</span></span></div>
+              <p>For a circular orbit of radius <span class="math">r</span>. Also <span class="math">K = −E</span> and <span class="math">U = 2E</span>. Negative total energy means a bound electron.</p>
+            </article>
+            <article class="formula-card formula-card--accent">
+              <span class="formula-tag">Bohr’s quantisation of angular momentum</span>
+              <div class="formula-big math">L = mvr = <span class="frac"><span class="frac-num">nh</span><span class="frac-den">2π</span></span></div>
+              <p>Postulate 2: only orbits with <span class="math">n = 1, 2, 3, …</span> are allowed. de Broglie showed this is the condition for a circular standing wave.</p>
+            </article>
+            <article class="formula-card">
+              <span class="formula-tag">Bohr radius and energy levels (hydrogen)</span>
+              <div class="formula-big math">r<sub>n</sub> = <span class="frac"><span class="frac-num">n<sup>2</sup></span><span class="frac-den">m</span></span> <span class="frac"><span class="frac-num">h</span><span class="frac-den">2π</span></span><sup>2</sup> <span class="frac"><span class="frac-num">4πε<sub>0</sub></span><span class="frac-den">e<sup>2</sup></span></span></div>
+              <div class="formula-big formula-big--small math">E<sub>n</sub> = −<span class="frac"><span class="frac-num">me<sup>4</sup></span><span class="frac-den">8n<sup>2</sup>ε<sub>0</sub><sup>2</sup>h<sup>2</sup></span></span> = −<span class="frac"><span class="frac-num">13.6</span><span class="frac-den">n<sup>2</sup></span></span> eV</div>
+              <p>So <span class="math">r<sub>n</sub> ∝ n<sup>2</sup></span>, <span class="math">v<sub>n</sub> ∝ 1/n</span> and <span class="math">E<sub>n</sub> ∝ −1/n<sup>2</sup></span>. Ground state: <span class="math">r<sub>1</sub> = 5.3 × 10<sup>−11</sup> m</span>, <span class="math">E<sub>1</sub> = −13.6 eV</span>.</p>
+            </article>
+            <article class="formula-card formula-card--mint">
+              <span class="formula-tag">Spectral lines &amp; de Broglie waves</span>
+              <div class="formula-big math">hν = E<sub>n<sub>i</sub></sub> − E<sub>n<sub>f</sub></sub> = <span class="frac"><span class="frac-num">hc</span><span class="frac-den">λ</span></span></div>
+              <div class="formula-big formula-big--small math">2πr<sub>n</sub> = nλ = <span class="frac"><span class="frac-num">nh</span><span class="frac-den">mv<sub>n</sub></span></span></div>
+              <p>One jump = one photon. Handy: <span class="math">λ(nm) ≈ 1240 / ΔE(eV)</span>. The standing-wave condition <span class="math">2πr<sub>n</sub> = nλ</span> reproduces Bohr’s second postulate.</p>
+            </article>
+          </div>
+
+          <div class="constants">
+            <div class="constant"><span>Planck’s constant</span><strong><span class="math">h</span> = 6.63 × 10⁻³⁴ J s</strong></div>
+            <div class="constant"><span>Speed of light</span><strong><span class="math">c</span> = 3 × 10⁸ m s⁻¹</strong></div>
+            <div class="constant"><span>Elementary charge</span><strong><span class="math">e</span> = 1.6 × 10⁻¹⁹ C</strong></div>
+            <div class="constant"><span>Electron mass</span><strong><span class="math">m<sub>e</sub></span> = 9.1 × 10⁻³¹ kg</strong></div>
+            <div class="constant"><span>Energy conversion</span><strong>1 eV = 1.6 × 10⁻¹⁹ J</strong></div>
+            <div class="constant"><span>Coulomb constant</span><strong><span class="math">1/4πε<sub>0</sub></span> = 9 × 10⁹ N m² C⁻²</strong></div>
+            <div class="constant"><span>Bohr radius</span><strong><span class="math">a<sub>0</sub></span> = 5.3 × 10⁻¹¹ m = 0.053 nm</strong></div>
+            <div class="constant"><span>Useful combo</span><strong><span class="math">hc</span> ≈ 1240 eV nm</strong></div>
+          </div>
+          <p class="fine constants-note">Use consistent values while solving. NCERT calculations typically use <span class="math">h = 6.63 × 10⁻³⁴ J s</span>, <span class="math">e = 1.6 × 10⁻¹⁹ C</span>, <span class="math">m<sub>e</sub> = 9.1 × 10⁻³¹ kg</span> and <span class="math">1/4πε<sub>0</sub> = 9 × 10⁹ N m² C⁻²</span>. The combo <span class="math">hc ≈ 1240 eV nm</span> is a quick check, not a replacement for showing steps. Some answers are rounded to 2–3 significant figures, as in the NCERT solutions.</p>
+        </div>
+
+        <div class="exam-two-col">
+          <div class="panel graph-cheats">
+            <span class="micro-label">Numbers &amp; scaling cheat sheet</span>
+            <h3>The patterns exams ask you to spot</h3>
+            <div class="table-wrap">
+              <table class="cheat-table">
+                <thead><tr><th>Quantity / question</th><th>Rule</th><th>What it tells you</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Scattering angle vs impact parameter</strong></td><td>Small <span class="math">b</span> → large <span class="math">θ</span>; large <span class="math">b</span> → <span class="math">θ → 0</span></td><td>Back-scattering needs a tiny, massive, positive nucleus: <span class="math">b = 0</span> gives <span class="math">θ = 180°</span></td></tr>
+                  <tr><td><strong>Closest approach <span class="math">d</span></strong></td><td><span class="math">d ∝ Z / K</span></td><td>Double the α energy → <span class="math">d</span> halves; double <span class="math">Z</span> → <span class="math">d</span> doubles</td></tr>
+                  <tr><td><strong>Orbit radius &amp; speed</strong></td><td><span class="math">r<sub>n</sub> ∝ n<sup>2</sup></span>, <span class="math">v<sub>n</sub> ∝ 1/n</span>, <span class="math">T<sub>n</sub> ∝ n<sup>3</sup></span></td><td>Outer orbits are bigger and slower; period grows fast</td></tr>
+                  <tr><td><strong>Energy level &amp; ionisation</strong></td><td><span class="math">E<sub>n</sub> = −13.6/n<sup>2</sup></span> eV; ionise from <span class="math">n</span>: <span class="math">+13.6/n<sup>2</sup></span> eV</td><td>Excitation from ground to <span class="math">n</span>: <span class="math">13.6(1 − 1/n<sup>2</sup>)</span> eV</td></tr>
+                  <tr><td><strong>Spectral line <span class="math">n<sub>i</sub> → n<sub>f</sub></span></strong></td><td><span class="math">ΔE = 13.6(1/n<sub>f</sub><sup>2</sup> − 1/n<sub>i</sub><sup>2</sup>)</span> eV</td><td><span class="math">λ(nm) ≈ 1240/ΔE(eV)</span>; <span class="math">n<sub>f</sub> = 1</span> UV, <span class="math">n<sub>f</sub> = 2</span> visible, <span class="math">n<sub>f</sub> ≥ 3</span> IR</td></tr>
+                  <tr><td><strong>Standing wave</strong></td><td><span class="math">2πr<sub>n</sub> = nλ</span>, <span class="math">λ = h/mv<sub>n</sub></span></td><td>Only whole numbers of wavelengths close on themselves → quantised <span class="math">L</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="exam-side">
+            <div class="callout callout--trap">
+              <span class="callout-tag">Unit &amp; logic traps that cost marks</span>
+              <ul class="trap-list">
+                <li><strong>eV → J:</strong> multiply by <span class="math">1.6 × 10⁻¹⁹</span> before mixing with <span class="math">h</span> or <span class="math">K</span> in SI. Nuclear distances: <span class="math">1 fm = 10⁻¹⁵ m</span>.</li>
+                <li><strong>Excitation ≠ ionisation:</strong> from the ground state, reaching <span class="math">n = 2</span> costs 10.2 eV, but freeing the electron costs 13.6 eV. From <span class="math">n = 2</span>, removal costs only 3.40 eV.</li>
+                <li><strong>A photon must match the gap exactly</strong> (or exceed the ionisation energy). A 7 eV photon cannot excite hydrogen from <span class="math">n = 1</span> to <span class="math">n = 2</span>, and a 12.5 eV electron beam can only reach the levels whose excitation energy is ≤ 12.5 eV — here <span class="math">n = 2</span> and <span class="math">n = 3</span>, not <span class="math">n = 4</span>.</li>
+                <li><strong>d is an upper limit:</strong> the distance of closest approach is not the nuclear radius. The α turns back well before touching the nucleus.</li>
+                <li><strong>Back-scattering is rare:</strong> about 1 in 8000 α-particles exceeds 90° — consistent with a tiny nucleus, not a diffuse positive cloud.</li>
+              </ul>
+            </div>
+            <details class="dimensions panel">
+              <summary>Dimensions &amp; units table <span aria-hidden="true">+</span></summary>
+              <div class="table-wrap">
+                <table class="cheat-table cheat-table--compact">
+                  <thead><tr><th>Quantity</th><th>Symbol</th><th>Dimensions</th><th>Unit</th><th>Link</th></tr></thead>
+                  <tbody>
+                    <tr><td>Planck’s constant</td><td><span class="math">h</span></td><td>[M L² T⁻¹]</td><td>J s</td><td><span class="math">E = hν</span></td></tr>
+                    <tr><td>Angular momentum</td><td><span class="math">L</span></td><td>[M L² T⁻¹]</td><td>kg m² s⁻¹</td><td><span class="math">L = nh/2π</span></td></tr>
+                    <tr><td>Bohr radius</td><td><span class="math">r<sub>n</sub></span></td><td>[L]</td><td>m</td><td><span class="math">r<sub>n</sub> ∝ n<sup>2</sup></span></td></tr>
+                    <tr><td>Energy</td><td><span class="math">E<sub>n</sub></span></td><td>[M L² T⁻²]</td><td>J; eV</td><td><span class="math">E<sub>n</sub> = −13.6/n<sup>2</sup></span> eV</td></tr>
+                    <tr><td>Impact parameter</td><td><span class="math">b</span></td><td>[L]</td><td>m; fm</td><td><span class="math">b</span> sets <span class="math">θ</span></td></tr>
+                    <tr><td>Frequency</td><td><span class="math">ν</span></td><td>[T⁻¹]</td><td>Hz</td><td><span class="math">hν = ΔE</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Quiz -->
+        <div class="panel quiz-panel" id="quiz">
+          <div class="quiz-head">
+            <div>
+              <span class="micro-label">Quick quiz · 10 questions</span>
+              <h3>Your turn. No notes peeking.</h3>
+              <p>One question at a time. Pick an answer → get instant feedback → move on. Your score updates as you go.</p>
+            </div>
+            <div class="quiz-scorebox" aria-live="polite"><span>Score</span><strong id="quizScore">0 / 10</strong></div>
+          </div>
+          <div class="quiz-progress" aria-hidden="true"><span id="quizProgressBar"></span></div>
+
+          <div class="quiz-body" id="quizBody">
+            <div class="quiz-topline"><span id="quizCounter">Question 1 of 10</span><span class="pill" id="quizTopic">Atomic models</span></div>
+            <h4 id="quizQuestion">Loading question…</h4>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+            <div class="quiz-actions"><button type="button" class="btn btn--primary" id="quizNext" disabled>Next question →</button></div>
+          </div>
+
+          <div class="quiz-result" id="quizResult" hidden>
+            <div class="result-score"><strong id="resultNum">0</strong><span>/ 10</span></div>
+            <div class="result-copy">
+              <span class="micro-label">Quiz complete</span>
+              <h4 id="resultTitle">Nice work.</h4>
+              <p id="resultMsg"></p>
+              <div class="result-review" id="resultReview"></div>
+              <button type="button" class="btn btn--primary" id="quizRetry">Try again ↺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NCERT exercises -->
+        <div class="panel exercises-panel" id="exercises">
+          <div class="panel-head-row">
+            <div>
+              <span class="micro-label">NCERT exercise walkthroughs</span>
+              <h3>All 9 end-of-chapter questions, worked out</h3>
+            </div>
+            <p class="panel-side-text">Try each one first. Then open the solution and compare your steps — not just the final number.</p>
+          </div>
+
+          <div class="exercise-list">
+            <details class="exercise" id="ex-12-1">
+              <summary><span class="ex-num">12.1</span><span class="ex-title">Choose the correct alternative — Thomson vs Rutherford</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> Fill each blank with the correct choice: (a) The size of the atom in Thomson’s model is ______ the atomic size in Rutherford’s model. (b) In the ground state of ______ electrons are in stable equilibrium, while in ______ electrons always experience a net force. (c) A classical atom based on ______ is doomed to collapse. (d) An atom has a nearly continuous mass distribution in a ______ but has a highly non-uniform mass distribution in a ______. (e) The positively charged part of the atom possesses most of the mass in ______.</p>
+                <div class="answer-grid">
+                  <div class="ex-math"><span class="math">(a) no different from</span><span class="math">(b) Thomson’s model; Rutherford’s model</span><span class="math">(c) Rutherford’s model</span><span class="math">(d) Thomson’s model; Rutherford’s model</span><span class="math">(e) both the models</span></div>
+                </div>
+                <p class="ex-answer"><strong>Reasoning:</strong> both models describe the same atom, so its overall size is unchanged. In Thomson’s atom the diffuse positive cloud holds electrons in equilibrium; in Rutherford’s atom the electron is always pulled toward the point nucleus, so it cannot be static (and classically spirals in). Thomson’s mass is spread out; Rutherford’s is concentrated in the nucleus. In both models the positive charge carries essentially all the mass — in Thomson’s model it fills the atom, in Rutherford’s it sits in the nucleus.</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-2">
+              <summary><span class="ex-num">12.2</span><span class="ex-title">What if the foil were solid hydrogen?</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> Suppose you repeat the α-particle scattering experiment using a thin sheet of solid hydrogen (solid below 14 K) in place of the gold foil. What results do you expect?</p>
+                <p>Hydrogen nuclei are single protons, with <span class="math">Z = 1</span> — far lighter than a gold nucleus and even lighter than an α-particle (a proton is about 1/4 as massive as an α).</p>
+                <div class="ex-math"><span class="math">d = <span class="frac"><span class="frac-num">2Ze<sup>2</sup></span><span class="frac-den">4πε<sub>0</sub>K</span></span> ∝ Z</span><span class="math">d(Au) ≈ 30 fm → d(H) ≈ 30/79 fm ≈ 0.4 fm</span></div>
+                <p>Because a proton is so light, an α-particle cannot simply bounce off it; in many near encounters the proton recoils forward and the α continues with little deflection. A head-on Coulomb encounter would also give a much smaller closest approach (smaller <span class="math">Z</span> in the numerator), so large-angle scattering is far less likely than for gold. On the other hand, a solid-hydrogen target has to be kept below 14 K and is hard to make thin and uniform enough to avoid multiple scattering, which would blur the pattern. Overall we expect mostly forward transmission, frequent recoiling protons, and very few large-angle α deflections compared with gold.</p>
+                <p class="ex-answer"><strong>Answer:</strong> Most α-particles pass through; some knock protons forward following close collisions; back-scattering is very rare. Large deflections would be much less frequent than with gold (and the pattern blurred by multiple scattering in the cold solid).</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-3">
+              <summary><span class="ex-num">12.3</span><span class="ex-title">Frequency for a 2.3 eV energy gap</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> A difference of 2.3 eV separates two energy levels in an atom. What is the frequency of radiation emitted when the atom makes a transition from the upper level to the lower level?</p>
+                <p>The photon carries exactly the energy gap:</p>
+                <div class="ex-math"><span class="math">ΔE = 2.3 eV = 2.3 × 1.6 × 10⁻¹⁹ J = 3.68 × 10⁻¹⁹ J</span><span class="math">ν = <span class="frac"><span class="frac-num">ΔE</span><span class="frac-den">h</span></span> = <span class="frac"><span class="frac-num">3.68 × 10⁻¹⁹</span><span class="frac-den">6.63 × 10⁻³⁴</span></span> ≈ 5.55 × 10¹⁴ Hz</span></div>
+                <p class="ex-answer"><strong>Answer:</strong> <span class="math">ν ≈ 5.6 × 10¹⁴ Hz</span> (yellow-orange visible light, if this were hydrogen-like).</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-4">
+              <summary><span class="ex-num">12.4</span><span class="ex-title">Kinetic and potential energy in the ground state</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> The ground state energy of a hydrogen atom is −13.6 eV. What are the kinetic and potential energies of the electron in this state?</p>
+                <p>For a circular Coulomb orbit, <span class="math">K = −E</span> and <span class="math">U = 2E</span> (since <span class="math">E = K + U</span> and <span class="math">U = −2K</span>):</p>
+                <div class="ex-math"><span class="math">E = −13.6 eV</span><span class="math">K = −E = +13.6 eV</span><span class="math">U = 2E = −27.2 eV</span><span class="math">Check: K + U = 13.6 − 27.2 = −13.6 eV ✓</span></div>
+                <p class="ex-answer"><strong>Answer:</strong> <span class="math">K = 13.6 eV</span>, <span class="math">U = −27.2 eV</span>. In SI: <span class="math">K ≈ 2.18 × 10⁻¹⁸ J</span>, <span class="math">U ≈ −4.35 × 10⁻¹⁸ J</span>.</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-5">
+              <summary><span class="ex-num">12.5</span><span class="ex-title">Ground state → n = 4: wavelength and frequency</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> A hydrogen atom initially in the ground level absorbs a photon, which excites it to the <span class="math">n = 4</span> level. Determine the wavelength and frequency of the photon.</p>
+                <p>The photon energy equals <span class="math">E<sub>4</sub> − E<sub>1</sub></span>:</p>
+                <div class="ex-math"><span class="math">ΔE = 13.6 <span class="frac"><span class="frac-num">1</span><span class="frac-den">1<sup>2</sup></span></span> − <span class="frac"><span class="frac-num">1</span><span class="frac-den">4<sup>2</sup></span></span> = 13.6 × <span class="frac"><span class="frac-num">15</span><span class="frac-den">16</span></span> = 12.75 eV</span><span class="math">λ = <span class="frac"><span class="frac-num">hc</span><span class="frac-den">ΔE</span></span> = <span class="frac"><span class="frac-num">1240 eV nm</span><span class="frac-den">12.75 eV</span></span> ≈ 97.3 nm</span><span class="math">ν = <span class="frac"><span class="frac-num">c</span><span class="frac-den">λ</span></span> = <span class="frac"><span class="frac-num">3 × 10<sup>8</sup></span><span class="frac-den">97.3 × 10<sup>−9</sup></span></span> ≈ 3.08 × 10<sup>15</sup> Hz</span></div>
+                <p class="ex-answer"><strong>Answer:</strong> <span class="math">λ ≈ 97.3 nm</span> (ultraviolet; <span class="math">E<sub>4</sub> = −0.85 eV</span>, so <span class="math">ΔE = 13.6 − 0.85 = 12.75 eV</span>), <span class="math">ν ≈ 3.08 × 10¹⁵ Hz</span>.</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-6">
+              <summary><span class="ex-num">12.6</span><span class="ex-title">Electron speed and orbital period for n = 1, 2, 3</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> (a) Using Bohr’s model, calculate the speed of the electron in a hydrogen atom in the <span class="math">n = 1, 2</span> and <span class="math">3</span> levels. (b) Calculate the orbital period in each of these levels.</p>
+                <p>From the force balance plus <span class="math">mvr = nh/2π</span>, <span class="math">v<sub>n</sub> = (2πe²/4πε<sub>0</sub>h)(1/n)</span>, so <span class="math">v<sub>1</sub> ≈ 2.18 × 10⁶ m s⁻¹</span> and <span class="math">v<sub>n</sub> = v<sub>1</sub>/n</span>. Also <span class="math">r<sub>n</sub> = n²a<sub>0</sub></span>, so the period is</p>
+                <div class="ex-math"><span class="math">T<sub>n</sub> = <span class="frac"><span class="frac-num">2πr<sub>n</sub></span><span class="frac-den">v<sub>n</sub></span></span> = <span class="frac"><span class="frac-num">2π n<sup>2</sup>a<sub>0</sub></span><span class="frac-den">v<sub>1</sub>/n</span></span> = n<sup>3</sup> <span class="frac"><span class="frac-num">2πa<sub>0</sub></span><span class="frac-den">v<sub>1</sub></span></span> = n<sup>3</sup> T<sub>1</sub></span><span class="math">T<sub>1</sub> = <span class="frac"><span class="frac-num">2π × 5.3 × 10<sup>−11</sup></span><span class="frac-den">2.18 × 10<sup>6</sup></span></span> ≈ 1.52 × 10<sup>−16</sup> s</span></div>
+                <p class="ex-answer"><strong>Answers:</strong> (a) <span class="math">v<sub>1</sub> ≈ 2.18 × 10⁶</span>, <span class="math">v<sub>2</sub> ≈ 1.09 × 10⁶</span>, <span class="math">v<sub>3</sub> ≈ 7.27 × 10⁵ m s⁻¹</span>. (b) <span class="math">T<sub>1</sub> ≈ 1.52 × 10⁻¹⁶ s</span>, <span class="math">T<sub>2</sub> ≈ 1.22 × 10⁻¹⁵ s</span>, <span class="math">T<sub>3</sub> ≈ 4.12 × 10⁻¹⁵ s</span> (each <span class="math">n²</span> times the previous <span class="math">r</span> and <span class="math">n</span> times slower gives <span class="math">n³</span> for <span class="math">T</span>).</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-7">
+              <summary><span class="ex-num">12.7</span><span class="ex-title">Radii of the n = 2 and n = 3 orbits</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> The radius of the innermost electron orbit of a hydrogen atom is <span class="math">5.3 × 10⁻¹¹ m</span>. What are the radii of the <span class="math">n = 2</span> and <span class="math">n = 3</span> orbits?</p>
+                <p>Bohr’s radius scales as <span class="math">n²</span>: <span class="math">r<sub>n</sub> = n² r<sub>1</sub></span>.</p>
+                <div class="ex-math"><span class="math">r<sub>2</sub> = 2<sup>2</sup> × 5.3 × 10<sup>−11</sup> = 4 × 5.3 × 10<sup>−11</sup> = 2.12 × 10<sup>−10</sup> m</span><span class="math">r<sub>3</sub> = 3<sup>2</sup> × 5.3 × 10<sup>−11</sup> = 9 × 5.3 × 10<sup>−11</sup> = 4.77 × 10<sup>−10</sup> m</span></div>
+                <p class="ex-answer"><strong>Answer:</strong> <span class="math">r<sub>2</sub> ≈ 2.12 × 10⁻¹⁰ m</span> (0.212 nm), <span class="math">r<sub>3</sub> ≈ 4.77 × 10⁻¹⁰ m</span> (0.477 nm).</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-8">
+              <summary><span class="ex-num">12.8</span><span class="ex-title">A 12.5 eV electron beam on hydrogen — which lines appear?</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> A 12.5 eV electron beam is used to bombard gaseous hydrogen at room temperature. What series of wavelengths will be emitted?</p>
+                <p>At room temperature hydrogen is in the ground state. Compare the excitation energies from <span class="math">n = 1</span>:</p>
+                <div class="ex-math"><span class="math">n = 2: 10.20 eV ≤ 12.5 eV ✓</span><span class="math">n = 3: 12.09 eV ≤ 12.5 eV ✓</span><span class="math">n = 4: 12.75 eV &gt; 12.5 eV ✗ (not excited)</span></div>
+                <p>So the beam can populate only <span class="math">n = 2</span> and <span class="math">n = 3</span> (plus the ground state). De-excitations from these levels give the Lyman series (ending at <span class="math">n<sub>f</sub> = 1</span>) and the first Balmer line (ending at <span class="math">n<sub>f</sub> = 2</span>):</p>
+                <div class="ex-math"><span class="math">3 → 1: ΔE = 12.09 eV, λ = <span class="frac"><span class="frac-num">1240</span><span class="frac-den">12.09</span></span> ≈ 102.6 nm (Lyman β, UV)</span><span class="math">2 → 1: ΔE = 10.20 eV, λ = <span class="frac"><span class="frac-num">1240</span><span class="frac-den">10.20</span></span> ≈ 121.6 nm (Lyman α, UV)</span><span class="math">3 → 2: ΔE = 1.89 eV, λ = <span class="frac"><span class="frac-num">1240</span><span class="frac-den">1.89</span></span> ≈ 656.3 nm (Balmer α, red)</span></div>
+                <p class="ex-answer"><strong>Answer:</strong> the Lyman series lines from <span class="math">n = 2, 3 → 1</span> (121.6 nm and 102.6 nm, ultraviolet) and the <span class="math">3 → 2</span> Balmer line at 656.3 nm (visible red). No higher series, because <span class="math">n ≥ 4</span> is never populated.</p>
+              </div>
+            </details>
+
+            <details class="exercise" id="ex-12-9">
+              <summary><span class="ex-num">12.9</span><span class="ex-title">The Earth’s Bohr quantum number</span><span class="ex-arrow" aria-hidden="true">+</span></summary>
+              <div class="ex-body">
+                <p class="ex-q"><strong>Q.</strong> In accordance with Bohr’s model, find the quantum number that characterises the Earth’s revolution around the Sun in an orbit of radius <span class="math">1.5 × 10¹¹ m</span> with orbital speed <span class="math">3 × 10⁴ m s⁻¹</span>. (Mass of Earth = <span class="math">6.0 × 10²⁴ kg</span>.)</p>
+                <p>Compute the angular momentum and divide by <span class="math">h/2π</span>:</p>
+                <div class="ex-math"><span class="math">L = M v r = (6.0 × 10<sup>24</sup>)(3 × 10<sup>4</sup>)(1.5 × 10<sup>11</sup>) = 2.7 × 10<sup>40</sup> kg m<sup>2</sup> s<sup>−1</sup></span><span class="math">n = <span class="frac"><span class="frac-num">L</span><span class="frac-den">h/2π</span></span> = <span class="frac"><span class="frac-num">2.7 × 10<sup>40</sup> × 2π</span><span class="frac-den">6.63 × 10<sup>−34</sup></span></span> ≈ 2.6 × 10<sup>74</sup></span></div>
+                <p class="ex-answer"><strong>Answer:</strong> <span class="math">L ≈ 2.7 × 10⁴⁰ kg m² s⁻¹</span>, so <span class="math">n ≈ 2.6 × 10⁷⁴</span>. Such an enormous quantum number means the energy levels are so densely packed that the orbit looks completely classical — the correspondence principle in action.</p>
+              </div>
+            </details>
+
+            <div class="exercise-links">
+              <span>Jump to an exercise:</span>
+              <a href="#ex-12-1">12.1</a><a href="#ex-12-2">12.2</a><a href="#ex-12-3">12.3</a><a href="#ex-12-4">12.4</a><a href="#ex-12-5">12.5</a><a href="#ex-12-6">12.6</a><a href="#ex-12-7">12.7</a><a href="#ex-12-8">12.8</a><a href="#ex-12-9">12.9</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="#top" class="brand brand--footer" aria-label="Back to top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="14" ry="5.6"/><ellipse cx="18" cy="18" rx="14" ry="5.6" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="14" ry="5.6" transform="rotate(120 18 18)"/><circle cx="18" cy="18" r="3.8"/></svg></span>
+          <span class="brand-text"><strong>atoms</strong><small>chapter 12 · interactive notes</small></span>
+        </a>
+        <p class="footer-note">Built from the NCERT Class 12 Physics Part II chapter <em>Atoms</em> (Reprint 2026–27). Made for understanding first, marks second.</p>
+      </div>
+      <div class="footer-links">
+        <span class="micro-label">Jump back in</span>
+        <div><a href="#story">The story</a><a href="#scattering">Alpha scattering</a><a href="#bohr">Bohr’s model</a><a href="#levels">Energy levels</a><a href="#spectra">Line spectra</a><a href="#waves">de Broglie waves</a><a href="#formula-sheet">Formula sheet</a></div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>Interactive notes · no login, no tracking, works offline.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
