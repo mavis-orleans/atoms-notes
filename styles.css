@@ -1405,7 +1405,7 @@ img, svg { max-width: 100%; }
   html { scroll-padding-top: 0; }
   body { background: #fff !important; color: #1c2333; font-size: 10.5pt; line-height: 1.5; }
   body::before { display: none; }
-  .topbar, .skip-link, .chapter-map, .hero-actions, .hero-glow, .model-card, .lab, .quiz-panel, .site-footer, .print-btn, .ex-arrow, .dimensions summary span, .exercise-links { display: none !important; }
+  .topbar, .skip-link, .chapter-map, .hero-actions, .hero-glow, .model-card, .lab, .quiz-panel, .site-footer, .print-btn, .theme-toggle, .ex-arrow, .dimensions summary span, .exercise-links { display: none !important; }
 
   .wrap { width: 100%; max-width: none; }
   .hero { padding: 0 0 14px; }
@@ -1481,3 +1481,398 @@ img, svg { max-width: 100%; }
 .graph-dot { fill: #f5c451; }
 .wave-center { fill: rgba(255, 255, 255, 0.34); font-family: var(--font-mono); font-size: 22px; font-weight: 600; }
 #specScene text, #bohrScene text { font-family: var(--font-mono); }
+
+/* ---------- theme toggle (light default) ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(20, 33, 61, 0.2);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+}
+.theme-toggle svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle:hover { background: var(--card); border-color: var(--ink); transform: translateY(-1px); }
+.theme-toggle .icon-sun { display: none; }
+
+/* Keep the topbar on two rows once brand, nav, print and theme controls would overflow. */
+@media screen and (max-width: 1140px) and (min-width: 981px) {
+  html { scroll-padding-top: 112px; }
+  .topbar-inner { flex-wrap: wrap; row-gap: 2px; padding-block: 8px 4px; }
+  .topnav { order: 3; flex: 1 0 100%; margin-left: 0; padding: 2px 0 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a { flex: 0 0 auto; }
+  .print-btn { margin-left: auto; }
+}
+
+/* ==========================================================================
+   DARK GLASS THEME
+   Screen-only so print always stays on the light theme.
+   Glass inspired by Hyprland blur/brightness/contrast/vibrancy decoration.
+   ========================================================================== */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #08101d;
+    --paper-deep: #0f1a2d;
+    --card: #0f1b30;
+    --glass: rgba(17, 29, 50, 0.68);
+    --glass-line: rgba(255, 255, 255, 0.11);
+    --glass-filter: blur(18px) brightness(1.1) contrast(0.9) saturate(1.15);
+    --ink: #eef3fb;
+    --ink-soft: #c3cee0;
+    --muted: #93a1b8;
+    --line: rgba(255, 255, 255, 0.11);
+    --line-soft: rgba(255, 255, 255, 0.08);
+
+    --blue: #7fa3ff;
+    --blue-deep: #a9c0ff;
+    --blue-soft: rgba(127, 163, 255, 0.16);
+    --coral: #ff8b6f;
+    --coral-deep: #ffb09c;
+    --coral-soft: rgba(255, 139, 111, 0.14);
+    --yellow: #f5c451;
+    --yellow-deep: #ffd77a;
+    --yellow-soft: rgba(245, 196, 81, 0.14);
+    --mint: #63d6c2;
+    --mint-deep: #8fe6d6;
+    --mint-soft: rgba(99, 214, 194, 0.13);
+    --violet: #b79bff;
+    --violet-deep: #cdb9ff;
+    --violet-soft: rgba(183, 155, 255, 0.15);
+    --teal: #4fc7b2;
+
+    --navy-line: rgba(255, 255, 255, 0.12);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05), 0 22px 48px -32px rgba(0, 0, 0, 0.85);
+    --shadow-float: 0 30px 70px -36px rgba(0, 0, 0, 0.9);
+  }
+
+  :root[data-theme="dark"] body {
+    background:
+      radial-gradient(ellipse at 8% -4%, rgba(127, 163, 255, 0.16), transparent 38rem),
+      radial-gradient(ellipse at 94% 2%, rgba(245, 196, 81, 0.10), transparent 34rem),
+      radial-gradient(ellipse at 18% 44%, rgba(99, 214, 194, 0.07), transparent 40rem),
+      radial-gradient(ellipse at 86% 82%, rgba(183, 155, 255, 0.09), transparent 38rem),
+      var(--paper);
+    background-attachment: fixed;
+    color: var(--ink-soft);
+  }
+  :root[data-theme="dark"] body::before {
+    opacity: 0.5;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 0.7px, transparent 0.7px);
+  }
+  :root[data-theme="dark"] ::selection { background: var(--yellow); color: #08101d; }
+  :root[data-theme="dark"] a { color: var(--blue-deep); }
+  :root[data-theme="dark"] a:hover { color: var(--ink); }
+
+  /* shared glass surfaces */
+  :root[data-theme="dark"] .panel {
+    background: var(--glass);
+    border-color: var(--glass-line);
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+  :root[data-theme="dark"] .panel.lab {
+    background: var(--navy);
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 32px 72px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  :root[data-theme="dark"] .callout,
+  :root[data-theme="dark"] .formula-card,
+  :root[data-theme="dark"] .method-panel,
+  :root[data-theme="dark"] .method-tab,
+  :root[data-theme="dark"] .map-track,
+  :root[data-theme="dark"] .graph-figure,
+  :root[data-theme="dark"] .setup-diagram,
+  :root[data-theme="dark"] .levels-diagram {
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+  :root[data-theme="dark"] .callout {
+    background: var(--glass);
+    border-color: var(--glass-line);
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  :root[data-theme="dark"] .callout--analogy { background: var(--yellow-soft); border-color: rgba(245, 196, 81, 0.28); --callout-accent: var(--yellow-deep); }
+  :root[data-theme="dark"] .callout--trap { background: var(--coral-soft); border-color: rgba(255, 139, 111, 0.28); }
+  :root[data-theme="dark"] .callout--key { background: var(--blue-soft); border-color: rgba(127, 163, 255, 0.28); }
+  :root[data-theme="dark"] .callout--story { background: var(--violet-soft); border-color: rgba(183, 155, 255, 0.28); }
+  :root[data-theme="dark"] .callout--nuance { background: rgba(255, 255, 255, 0.055); border-color: rgba(255, 255, 255, 0.14); --callout-accent: #b6c4d6; }
+
+  :root[data-theme="dark"] .chips span { background: rgba(255, 255, 255, 0.07); }
+  :root[data-theme="dark"] .pill--coral { background: var(--coral-soft); color: var(--coral-deep); }
+  :root[data-theme="dark"] .pill--yellow { color: var(--yellow); }
+
+  /* skip link + buttons */
+  :root[data-theme="dark"] .skip-link { background: var(--ink); color: #08101d; }
+  :root[data-theme="dark"] .skip-link:focus { color: #08101d; }
+  :root[data-theme="dark"] .btn--primary {
+    background: linear-gradient(135deg, #7fa3ff, #b79bff);
+    color: #08101d;
+    box-shadow: 0 14px 30px -16px rgba(127, 163, 255, 0.65);
+  }
+  :root[data-theme="dark"] .btn--primary:hover { color: #08101d; background: linear-gradient(135deg, #a9c0ff, #cdb9ff); }
+  :root[data-theme="dark"] .btn--ghost { border-color: rgba(255, 255, 255, 0.22); color: var(--ink); }
+  :root[data-theme="dark"] .btn--ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--ink); color: var(--ink); }
+
+  /* top bar */
+  :root[data-theme="dark"] .topbar {
+    background: rgba(8, 16, 29, 0.72);
+    border-bottom-color: var(--glass-line);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+  :root[data-theme="dark"] .topbar .brand-mark {
+    background: linear-gradient(135deg, rgba(127, 163, 255, 0.28), rgba(183, 155, 255, 0.2));
+    color: var(--yellow);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.8);
+  }
+  :root[data-theme="dark"] .topnav a:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+  :root[data-theme="dark"] .topnav a.is-active {
+    background: rgba(127, 163, 255, 0.2);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px rgba(127, 163, 255, 0.35);
+  }
+  :root[data-theme="dark"] .print-btn { border-color: rgba(255, 255, 255, 0.2); color: var(--ink); }
+  :root[data-theme="dark"] .print-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--ink); }
+  :root[data-theme="dark"] .theme-toggle { border-color: rgba(255, 255, 255, 0.2); color: var(--ink); }
+  :root[data-theme="dark"] .theme-toggle:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--ink); }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+  /* hero + chapter map */
+  :root[data-theme="dark"] .hero-glow--one { background: radial-gradient(circle, rgba(127, 163, 255, 0.2), transparent 65%); }
+  :root[data-theme="dark"] .hero-glow--two { background: radial-gradient(circle, rgba(245, 196, 81, 0.13), transparent 65%); }
+  :root[data-theme="dark"] .eyebrow {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.065);
+    color: var(--ink-soft);
+  }
+  :root[data-theme="dark"] .marker {
+    background: linear-gradient(transparent 67%, rgba(245, 196, 81, 0.28) 67%, rgba(245, 196, 81, 0.28) 93%, transparent 93%);
+  }
+  :root[data-theme="dark"] .hero-meta li + li::before { background: rgba(255, 255, 255, 0.28); }
+  :root[data-theme="dark"] .map-track {
+    background: rgba(17, 29, 50, 0.56);
+    border-color: var(--glass-line);
+    box-shadow: 0 12px 30px -28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-theme="dark"] .map-track a:hover { background: rgba(255, 255, 255, 0.08); }
+
+  /* sections */
+  :root[data-theme="dark"] .section--teal { --accent-soft: rgba(79, 199, 178, 0.14); --accent-deep: #7fe3d0; }
+  :root[data-theme="dark"] .section--yellow { --accent: #d8a93c; --accent-deep: #f5c451; }
+  :root[data-theme="dark"] .section + .section::before { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent); }
+  :root[data-theme="dark"] .section-num { background: var(--accent); color: #08101d; }
+  :root[data-theme="dark"] .timeline::before { background: linear-gradient(var(--blue), rgba(127, 163, 255, 0.14)); }
+
+  /* shared strips, notes, inline surfaces */
+  :root[data-theme="dark"] .formula-strip { border-color: var(--glass-line); }
+  :root[data-theme="dark"] .formula-strip-unit { border-top-color: rgba(255, 255, 255, 0.18); }
+  :root[data-theme="dark"] .mini-note { background: rgba(255, 255, 255, 0.045); }
+  :root[data-theme="dark"] .zinc-card { background: rgba(255, 255, 255, 0.045); }
+  :root[data-theme="dark"] .zinc-badge--neg { background: rgba(127, 163, 255, 0.2); color: var(--ink); }
+  :root[data-theme="dark"] .zinc-badge--zero { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+  :root[data-theme="dark"] .zinc-badge--pos { background: var(--coral); color: #08101d; }
+  :root[data-theme="dark"] .material-card .chips span { background: rgba(255, 255, 255, 0.055); }
+  :root[data-theme="dark"] .vocab-grid > div { border-left-color: rgba(183, 155, 255, 0.45); }
+  :root[data-theme="dark"] .target-strip .mini-note { background: rgba(17, 29, 50, 0.55); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .worked-q,
+  :root[data-theme="dark"] .eq-row,
+  :root[data-theme="dark"] .derive-step,
+  :root[data-theme="dark"] .derive-line,
+  :root[data-theme="dark"] .nuclide-legend div,
+  :root[data-theme="dark"] .ex-math,
+  :root[data-theme="dark"] .worked-panel .ex-math,
+  :root[data-theme="dark"] .exercise-links a,
+  :root[data-theme="dark"] .side-links a,
+  :root[data-theme="dark"] .beam-readout,
+  :root[data-theme="dark"] .ponder { background: rgba(255, 255, 255, 0.045); }
+  :root[data-theme="dark"] .side-links a { border-color: var(--glass-line); }
+  :root[data-theme="dark"] .beam-readout { border-color: var(--glass-line); }
+  :root[data-theme="dark"] .derive-line--final { border-color: rgba(245, 196, 81, 0.35); background: rgba(245, 196, 81, 0.12); }
+  :root[data-theme="dark"] .derive-line b { color: var(--mint-deep); }
+  :root[data-theme="dark"] .ponder[open] { border-color: rgba(245, 196, 81, 0.35); background: rgba(255, 255, 255, 0.06); }
+  :root[data-theme="dark"] .chip-answer { background: rgba(255, 255, 255, 0.06); border-color: rgba(99, 214, 194, 0.35); }
+  :root[data-theme="dark"] .limit-icon { color: var(--yellow); }
+  :root[data-theme="dark"] .summary-list li::before { color: var(--yellow); }
+  :root[data-theme="dark"] .ponder-num { color: var(--yellow); }
+  :root[data-theme="dark"] .ponder-body li::marker { color: var(--yellow); }
+  :root[data-theme="dark"] .ponder[open] summary::after { border-color: rgba(127, 163, 255, 0.45); background: rgba(127, 163, 255, 0.22); color: var(--ink); }
+  :root[data-theme="dark"] .dimensions[open] summary span { border-color: rgba(127, 163, 255, 0.45); background: rgba(127, 163, 255, 0.22); color: var(--ink); }
+  :root[data-theme="dark"] .exercise[open] .ex-arrow { border-color: rgba(127, 163, 255, 0.45); background: rgba(127, 163, 255, 0.22); color: var(--ink); }
+
+  /* method cards + visuals (Arishem) */
+  :root[data-theme="dark"] .method-tab { background: rgba(255, 255, 255, 0.04); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .method-tab:hover { background: rgba(255, 255, 255, 0.055); border-color: rgba(255, 139, 111, 0.5); }
+  :root[data-theme="dark"] .method-tab.is-active { background: rgba(255, 139, 111, 0.12); border-color: var(--coral); box-shadow: 0 12px 26px -22px rgba(255, 139, 111, 0.55); }
+  :root[data-theme="dark"] .method-icon--flame { background: rgba(255, 139, 111, 0.16); color: var(--coral); }
+  :root[data-theme="dark"] .method-icon--bolt { background: var(--yellow-soft); color: var(--yellow); }
+  :root[data-theme="dark"] .method-panel { background: rgba(255, 255, 255, 0.035); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .method-visual { background: rgba(10, 19, 34, 0.62); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .method-visual--heat { background: linear-gradient(180deg, rgba(17, 29, 50, 0.7), rgba(54, 27, 20, 0.55)); }
+  :root[data-theme="dark"] .method-visual--field { background: linear-gradient(120deg, rgba(48, 25, 22, 0.55), rgba(21, 30, 56, 0.7)); }
+  :root[data-theme="dark"] .method-visual--photo { background: linear-gradient(135deg, rgba(35, 27, 62, 0.65), rgba(17, 29, 50, 0.72)); }
+  :root[data-theme="dark"] .heat-metal { border-color: #a8bcec; background: linear-gradient(180deg, #bfcdf1, #91a6d8); }
+  :root[data-theme="dark"] .field-lines i { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 6px, transparent 6px 12px); }
+  :root[data-theme="dark"] .photo-ray { background: linear-gradient(90deg, transparent, #b79bff); }
+
+  /* setup, zinc, parts, graph (Arishem) */
+  :root[data-theme="dark"] .setup-diagram { background: rgba(10, 19, 34, 0.5); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .levels-diagram { background: rgba(10, 19, 34, 0.48); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .part-btn:hover { background: rgba(255, 255, 255, 0.045); }
+  :root[data-theme="dark"] .part-btn.is-open { border-color: rgba(127, 163, 255, 0.4); background: rgba(127, 163, 255, 0.12); }
+  :root[data-theme="dark"] .part-letter { background: rgba(255, 255, 255, 0.09); color: var(--ink); }
+  :root[data-theme="dark"] .part-letter--coral { background: var(--coral-soft); color: var(--coral-deep); }
+  :root[data-theme="dark"] .obs-num { background: var(--teal); color: #08101d; }
+  :root[data-theme="dark"] .obs-formula { background: rgba(79, 199, 178, 0.12); }
+  :root[data-theme="dark"] .graph-tablist { background: rgba(255, 255, 255, 0.04); }
+  :root[data-theme="dark"] .graph-tab:hover { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+  :root[data-theme="dark"] .graph-tab.is-active { background: rgba(127, 163, 255, 0.2); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(127, 163, 255, 0.35); }
+  :root[data-theme="dark"] .graph-figure { background: rgba(10, 19, 34, 0.5); border-color: var(--glass-line); }
+
+  /* chart colours (Arishem) */
+  :root[data-theme="dark"] .chart-grid path { stroke: rgba(255, 255, 255, 0.1); }
+  :root[data-theme="dark"] .chart-line--yellow { stroke: var(--yellow); }
+  :root[data-theme="dark"] .chart-line--muted { stroke: rgba(255, 255, 255, 0.42); }
+  :root[data-theme="dark"] .chart-point { stroke: #0a1628; }
+  :root[data-theme="dark"] .chart-point--yellow { fill: var(--yellow); }
+  :root[data-theme="dark"] .legend-swatch--yellow { background: var(--yellow); }
+
+  /* wave theory (Arishem) */
+  :root[data-theme="dark"] .wave-ribbon { border-color: rgba(255, 139, 111, 0.25); background: rgba(255, 139, 111, 0.08); }
+  :root[data-theme="dark"] .wave-ribbon-label { background: rgba(10, 19, 34, 0.75); color: var(--coral-deep); }
+  :root[data-theme="dark"] .clash-row--wave { background: rgba(255, 255, 255, 0.05); }
+  :root[data-theme="dark"] .clash-row--real { background: rgba(255, 139, 111, 0.1); }
+  :root[data-theme="dark"] .clash-row--photon { background: rgba(99, 214, 194, 0.08); }
+
+  /* tinted panels */
+  :root[data-theme="dark"] .hurdle-panel { background: linear-gradient(160deg, rgba(17, 29, 50, 0.74), rgba(42, 26, 23, 0.62)); }
+  :root[data-theme="dark"] .threshold-panel { background: linear-gradient(160deg, rgba(17, 29, 50, 0.76), rgba(43, 36, 18, 0.62)); }
+  :root[data-theme="dark"] .definition-banner { background: linear-gradient(120deg, rgba(17, 29, 50, 0.76), rgba(32, 27, 54, 0.66) 70%, rgba(17, 29, 50, 0.76)); }
+  :root[data-theme="dark"] .photon-consistency { background: linear-gradient(120deg, rgba(17, 29, 50, 0.76), rgba(18, 42, 38, 0.64) 70%, rgba(17, 29, 50, 0.76)); }
+  :root[data-theme="dark"] .formula-panel { background: linear-gradient(160deg, rgba(17, 29, 50, 0.78), rgba(19, 30, 48, 0.64)); }
+  :root[data-theme="dark"] .quiz-panel { background: linear-gradient(160deg, rgba(17, 29, 50, 0.78), rgba(21, 29, 46, 0.64)); }
+  :root[data-theme="dark"] .summary-panel { background: linear-gradient(160deg, rgba(17, 29, 50, 0.78), rgba(28, 30, 42, 0.64)); }
+  :root[data-theme="dark"] .budget-panel { background: linear-gradient(160deg, rgba(17, 29, 50, 0.78), rgba(21, 31, 39, 0.64)); }
+  :root[data-theme="dark"] .collapse-card { background: linear-gradient(160deg, rgba(17, 29, 50, 0.76), rgba(39, 25, 25, 0.62)); }
+  :root[data-theme="dark"] .lens-card { background: linear-gradient(170deg, rgba(17, 29, 50, 0.78) 45%, var(--lens-soft)); }
+
+  /* hero dark surfaces — keep readable + fix ink-on-bright accents */
+  :root[data-theme="dark"] .budget-ke { color: #14213d; }
+  :root[data-theme="dark"] .budget-ke strong { color: #14213d; }
+  :root[data-theme="dark"] .how-num { background: var(--yellow); color: #14213d; }
+
+  /* threshold / explanation (Arishem) */
+  :root[data-theme="dark"] .threshold-eq { background: rgba(127, 163, 255, 0.16); border: 1px solid rgba(127, 163, 255, 0.32); color: var(--ink); }
+  :root[data-theme="dark"] .threshold-eq .math { color: var(--ink); }
+  :root[data-theme="dark"] .threshold-cards > div { border-color: rgba(245, 196, 81, 0.22); background: rgba(255, 255, 255, 0.055); }
+  :root[data-theme="dark"] .explain-icon--yellow { color: var(--yellow); }
+
+  /* worked examples / quiz / exam materials */
+  :root[data-theme="dark"] .worked-answer { background: var(--accent-soft, var(--blue-soft)); color: var(--ink) !important; }
+  :root[data-theme="dark"] .formula-card { background: rgba(255, 255, 255, 0.04); border-color: var(--glass-line); }
+  :root[data-theme="dark"] .formula-card--accent { border-color: rgba(127, 163, 255, 0.3); background: linear-gradient(165deg, rgba(127, 163, 255, 0.12), var(--blue-soft)); }
+  :root[data-theme="dark"] .formula-card--mint { border-color: rgba(99, 214, 194, 0.3); background: linear-gradient(165deg, rgba(99, 214, 194, 0.1), var(--mint-soft)); }
+  :root[data-theme="dark"] .constant { background: rgba(255, 255, 255, 0.05); border-color: var(--line-soft); }
+  :root[data-theme="dark"] .quiz-scorebox { background: rgba(127, 163, 255, 0.16); border: 1px solid rgba(127, 163, 255, 0.32); color: var(--ink); }
+  :root[data-theme="dark"] .quiz-scorebox span { color: rgba(238, 243, 251, 0.68); }
+  :root[data-theme="dark"] .quiz-option { background: rgba(255, 255, 255, 0.045); border-color: var(--line); color: var(--ink-soft); }
+  :root[data-theme="dark"] .quiz-option:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+  :root[data-theme="dark"] .quiz-option-letter { background: rgba(255, 255, 255, 0.09); color: var(--ink); }
+  :root[data-theme="dark"] .quiz-option.is-correct { border-color: var(--mint); background: rgba(99, 214, 194, 0.14); color: var(--ink); }
+  :root[data-theme="dark"] .quiz-option.is-correct .quiz-option-letter { background: var(--mint); color: #08101d; }
+  :root[data-theme="dark"] .quiz-option.is-wrong { border-color: var(--coral); background: var(--coral-soft); color: var(--ink); }
+  :root[data-theme="dark"] .quiz-option.is-wrong .quiz-option-letter { background: var(--coral); color: #08101d; }
+  :root[data-theme="dark"] .quiz-feedback.is-correct { border-left-color: var(--mint); background: rgba(99, 214, 194, 0.13); }
+  :root[data-theme="dark"] .quiz-feedback.is-wrong { border-left-color: var(--coral); background: var(--coral-soft); }
+  :root[data-theme="dark"] .quiz-feedback.is-note { border-left-color: var(--blue); background: var(--blue-soft); }
+  :root[data-theme="dark"] .result-score { background: rgba(127, 163, 255, 0.16); border: 1px solid rgba(127, 163, 255, 0.32); color: var(--ink); }
+  :root[data-theme="dark"] .result-score span { color: rgba(238, 243, 251, 0.68); }
+  :root[data-theme="dark"] .review-chip { background: rgba(255, 255, 255, 0.07); }
+
+  /* photon consistency + beam readout (Arishem) */
+  :root[data-theme="dark"] .consistency-chain { border-color: rgba(99, 214, 194, 0.3); background: var(--mint-soft); }
+  :root[data-theme="dark"] .chain-result { background: rgba(255, 255, 255, 0.1); color: var(--mint-deep); }
+  :root[data-theme="dark"] .beam-readout--highlight { border-color: rgba(183, 155, 255, 0.35); background: var(--violet-soft); }
+
+  /* atoms / nuclei lab extras: only non-lab surfaces + budget bar inside light panel */
+  :root[data-theme="dark"] .budget-panel .budget-bar { background: rgba(255, 255, 255, 0.07); }
+  :root[data-theme="dark"] .budget-panel .budget-bar::before { background: rgba(255, 255, 255, 0.22); }
+  :root[data-theme="dark"] .nuclide-legend div { background: rgba(255, 255, 255, 0.045); }
+  :root[data-theme="dark"] .worked-panel .ex-math { background: rgba(255, 255, 255, 0.045); }
+
+  :root[data-theme="dark"] .range { --track-off: rgba(255, 255, 255, 0.16); }
+
+  /* ---------- diagram SVG attribute remaps ---------- */
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#fffdf8"] { fill: rgba(10, 19, 34, 0.55); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#f6f8ff"] { fill: #13213a; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#d9f3ff"] { fill: #173a5c; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#fff3cf"] { fill: rgba(245, 196, 81, 0.16); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#14213d"] { fill: #e8eef8; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#14213d"] { stroke: #e8eef8; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#3e4c66"] { fill: #c3cee0; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) rect[fill="#3e4c66"] { fill: #4a5a78; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#3c4a66"] { stroke: #9aa8bd; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#697387"] { fill: #93a1b8; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#697387"] { stroke: #93a1b8; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#c33d25"] { fill: #ffa48f; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#c33d25"] { stroke: #ffa48f; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#0b6968"] { fill: #7fe3d0; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#866006"] { fill: #f5c451; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#b37a0c"] { stroke: #f5c451; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#2f55d4"] { fill: #7fa3ff; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#2f55d4"] { stroke: #7fa3ff; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#6c47d9"] { fill: #b9a2ff; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#6c47d9"] { stroke: #b9a2ff; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#168a75"] { fill: #63d6c2; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#168a75"] { stroke: #63d6c2; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#e95237"] { fill: #ff8b6f; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#e95237"] { stroke: #ff8b6f; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#ef5b3f"] { fill: #ff8b6f; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#d99a1f"] { fill: #f5c451; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#d99a1f"] { stroke: #f5c451; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#d9d2c2"] { stroke: rgba(255, 255, 255, 0.18); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="#e2ad2f"] { stroke: #f5c451; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill="#b9c2d0"] { fill: #7f8ea6; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke="rgba(20,33,61"] { stroke: rgba(238, 243, 251, 0.38); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke^="rgba(20,33,61"] { stroke: rgba(238, 243, 251, 0.38); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke^="rgba(47,85,212"] { stroke: rgba(127, 163, 255, 0.42); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [stroke^="rgba(22,138,117"] { stroke: rgba(99, 214, 194, 0.32); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill^="rgba(22,138,117"] { fill: rgba(99, 214, 194, 0.12); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill^="rgba(47,85,212"] { fill: rgba(127, 163, 255, 0.18); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) [fill^="rgba(245,196,81"] { fill: rgba(245, 196, 81, 0.16); }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) text[fill^="rgba(20,33,61"] { fill: rgba(238, 243, 251, 0.65); }
+
+  /* pinned intentional dark details */
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) rect[fill="#14213d"][stroke="#0a1326"] { fill: #14213d; stroke: #0a1326; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) ellipse[fill="#f5c451"] + text[fill="#14213d"] { fill: #14213d; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) g[fill="#14213d"][text-anchor="middle"] { fill: #14213d; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) rect[fill="#f8f5ee"] { fill: #d9e0ec; stroke: #9aa8bd; }
+  :root[data-theme="dark"] .setup-diagram circle[fill="#14213d"][stroke="#fff"] { fill: #eef3fb; stroke: #0a1628; }
+  :root[data-theme="dark"] :is(.setup-diagram, .levels-diagram, .impact-card, .collapse-card, .hurdle-panel, .method-visual, .graph-figure) circle[fill="#14213d"][stroke="#fff"] { fill: #eef3fb; stroke: #0a1628; }
+
+  /* shared chart marker arrowheads live outside diagram containers */
+  :root[data-theme="dark"] svg marker path[fill="#14213d"] { fill: #e8eef8; }
+  :root[data-theme="dark"] #metalGrad stop:first-child { stop-color: #1a2b4c; }
+  :root[data-theme="dark"] #metalGrad stop:last-child { stop-color: #243a63; }
+}
+
+@media screen and (max-width: 420px) {
+  .topbar-inner { column-gap: 10px; }
+  .theme-toggle { padding: 0.46rem 0.62rem; }
+  .theme-toggle span { display: none; }
+}

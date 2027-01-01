@@ -220,6 +220,49 @@
     buttons.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
   }
 
+
+  /* ------------------------------------------------------------------ *
+   *  Theme toggle (light default, optional dark glass theme)
+   * ------------------------------------------------------------------ */
+  function initTheme() {
+    const root = document.documentElement;
+    const button = $('#themeToggle');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const lightColor = '#f4efe4';
+    const darkColor = '#08101d';
+    const read = () => {
+      try { return localStorage.getItem('notes-theme'); } catch (err) { return null; }
+    };
+    const write = (value) => {
+      try { localStorage.setItem('notes-theme', value); } catch (err) { /* file:// or private mode */ }
+    };
+    const apply = (theme) => {
+      const isDark = theme === 'dark';
+      if (isDark) root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', isDark ? darkColor : lightColor);
+      if (button) {
+        button.setAttribute('aria-pressed', String(isDark));
+        button.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        button.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+        const label = button.querySelector('span');
+        if (label) label.textContent = isDark ? 'Light' : 'Dark';
+      }
+    };
+    apply(read() === 'dark' ? 'dark' : 'light');
+    if (button) {
+      button.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        write(next);
+        apply(next);
+      });
+    }
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'notes-theme') apply(event.newValue === 'dark' ? 'dark' : 'light');
+    });
+  }
+
+  initTheme();
   initRanges();
   initTopbar();
   initPrint();
